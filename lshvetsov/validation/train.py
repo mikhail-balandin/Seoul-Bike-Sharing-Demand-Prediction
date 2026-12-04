@@ -13,7 +13,7 @@ from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_err
 
 from ..data import TARGET, load_hourly_data
 from ..data.features import FEATURE_SETS, build_features
-from ..data.protocol import (
+from ..data.splits import (
     MEMBERSHIP_FILE, ROLLING, VALIDATION_MODELS_FILE, make_splits, split_membership, validation_file,
 )
 from ..paths import RESULTS_DIR
@@ -33,6 +33,7 @@ PEAK_QUANTILE = 0.9
 
 
 def candidate_models() -> dict[str, RegressorMixin]:
+    """Собрать кандидатов для сравнения, включая бустинг с поправкой к медиане."""
     candidates = {"linear": LinearRegression()}
     candidates.update({f"ridge_{alpha:g}": Ridge(alpha=alpha) for alpha in RIDGE_ALPHAS})
     candidates.update(
@@ -48,6 +49,7 @@ def candidate_models() -> dict[str, RegressorMixin]:
 
 
 def model_parameters(estimator: RegressorMixin) -> dict[str, int | float | bool]:
+    """Выбрать значимые параметры модели для записи в таблицу сравнения."""
     if isinstance(estimator, MedianResidualBoosting):
         estimator = estimator.regressor
     params = estimator.get_params()
@@ -61,11 +63,13 @@ def model_parameters(estimator: RegressorMixin) -> dict[str, int | float | bool]
 
 
 def baseline_predict(train: pd.DataFrame, validation: pd.DataFrame) -> np.ndarray:
+    """Посчитать медианы на train и спрогнозировать часы из второй выборки."""
     model = HourlyMedian().fit(build_features(train, ()), train[TARGET])
     return model.predict(build_features(validation, ()))
 
 
 def score_predictions(actual: np.ndarray, predicted: np.ndarray) -> dict[str, float | int]:
+    """Посчитать RMSE, MAE, R² и RMSE по часам на уровне 90-го перцентиля спроса и выше."""
     peaks = actual >= np.quantile(actual, PEAK_QUANTILE)
     return {
         "rmse": root_mean_squared_error(actual, predicted),
@@ -79,6 +83,7 @@ def score_predictions(actual: np.ndarray, predicted: np.ndarray) -> dict[str, fl
 def summarize_folds(
     actual: dict[str, np.ndarray], predictions: dict[str, np.ndarray]
 ) -> dict[str, float | int]:
+    """Свести прогнозы всех фолдов в общие метрики и показать RMSE каждого фолда."""
     summary = score_predictions(
         np.concatenate(list(actual.values())),
         np.concatenate([predictions[name] for name in actual]),
@@ -94,6 +99,7 @@ def evaluate_scheme(
     *,
     retained: dict[str, tuple[str, RegressorMixin]] | None = None,
 ) -> pd.DataFrame:
+    """Оценить кандидатов по фолдам и при необходимости сохранить обученных победителей."""
     if retained is not None and len(folds) != 1:
         raise ValueError("A fitted winner can only be retained for a single validation split.")
     actual = {name: check[TARGET].to_numpy() for name, (_, check) in folds.items()}
@@ -140,10 +146,12 @@ def evaluate_scheme(
 
 
 def write_scores(data: pd.DataFrame, path: Path) -> None:
+    """Записать таблицу в CSV с одинаковой точностью и переводами строк."""
     data.to_csv(path, index=False, float_format="%.8f", lineterminator="\n")
 
 
 def main() -> None:
+    """Подобрать модели в каждой схеме и сохранить метрики и состав выборок."""
     parser = argparse.ArgumentParser(description="Select models using validation hours in each split.")
     parser.add_argument("--output-dir", type=Path, default=RESULTS_DIR)
     args = parser.parse_args()

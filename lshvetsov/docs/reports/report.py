@@ -9,7 +9,7 @@ import plotly.graph_objects as go
 
 from ...data import RANDOM_SPLIT_SEED, SEOUL_TIMEZONE, TIMESTAMP
 from ...data.features import FEATURE_LABELS, FEATURE_SETS
-from ...data.protocol import (
+from ...data.splits import (
     MEMBERSHIP_FILE, MONTHLY, RANDOM, ROLLING, SCHEME_LABELS,
     TEST_METRICS_FILE, TEST_PREDICTIONS_FILE, validation_file,
 )

@@ -11,30 +11,37 @@ from ..data.features import CALENDAR_CATEGORIES
 
 
 class HourlyMedian(RegressorMixin, BaseEstimator):
+    """Базовая модель спроса по часу суток и типу дня."""
+
     @staticmethod
     def _groups(features: pd.DataFrame) -> pd.MultiIndex:
+        """Собрать ключи групп по часу и признаку выходного дня."""
         return pd.MultiIndex.from_arrays(
             [features["hour"], features["weekday"].ge(5)], names=["hour", "weekend"]
         )
 
     def fit(self, X: pd.DataFrame, y):
+        """Запомнить медианы групп и общую медиану обучающей выборки."""
         target = pd.Series(np.asarray(y), index=self._groups(X))
         self.medians_ = target.groupby(level=["hour", "weekend"]).median()
         self.fallback_ = target.median()
         return self
 
     def predict(self, X: pd.DataFrame) -> np.ndarray:
+        """Вернуть медиану группы, подставляя общую для незнакомых групп."""
         check_is_fitted(self)
         return self.medians_.reindex(self._groups(X)).fillna(self.fallback_).to_numpy()
 
 
 class MedianResidualBoosting(RegressorMixin, BaseEstimator):
-    """Predict the difference from the training median for the hour and day type."""
+    """Прогноз спроса как почасовая медиана с поправкой регрессора."""
 
     def __init__(self, regressor: RegressorMixin):
+        """Принять регрессор, который будет учиться на остатках."""
         self.regressor = regressor
 
     def fit(self, X: pd.DataFrame, y):
+        """Оценить медианы на train и обучить регрессор на отклонениях от них."""
         median = HourlyMedian().fit(X, y)
         residuals = np.asarray(y) - median.predict(X)
         self.regressor_ = clone(self.regressor).fit(X, residuals)
@@ -42,11 +49,13 @@ class MedianResidualBoosting(RegressorMixin, BaseEstimator):
         return self
 
     def predict(self, X: pd.DataFrame) -> np.ndarray:
+        """Сложить прогноз медианной модели и прогноз поправки."""
         check_is_fitted(self)
         return self.median_.predict(X) + self.regressor_.predict(X)
 
 
 def make_model(regressor: RegressorMixin, weather: tuple[str, ...]) -> RegressorMixin:
+    """Собрать предобработку календаря и погоды вместе с выбранным регрессором."""
     residual_model = isinstance(regressor, MedianResidualBoosting)
     estimator = regressor.regressor if residual_model else regressor
     needs_dense_input = isinstance(estimator, HistGradientBoostingRegressor)

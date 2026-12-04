@@ -10,7 +10,7 @@ import pandas as pd
 
 from ..data import TARGET, TIMESTAMP, load_hourly_data
 from ..data.features import FEATURE_SETS, build_features
-from ..data.protocol import (
+from ..data.splits import (
     MEMBERSHIP_FILE, ROLLING, TEST_METRICS_FILE, TEST_PREDICTIONS_FILE,
     VALIDATION_MODELS_FILE, make_splits, split_membership, validation_file,
 )
@@ -23,6 +23,7 @@ def scored_row(
     scheme: str, row: pd.Series, actual: np.ndarray, forecast: np.ndarray, train_hours: int,
     *, winner: bool,
 ) -> dict:
+    """Собрать выбранную конфигурацию, размеры выборок и метрики теста в строку CSV."""
     scores = score_predictions(actual, forecast)
     scores.pop("validation_hours")
     return {
@@ -41,6 +42,7 @@ def scored_row(
 
 
 def evaluate_winners(results_dir: Path) -> pd.DataFrame:
+    """Проверить победителей валидации на тестах и сохранить прогнозы и модели."""
     splits = make_splits(load_hourly_data())
     expected = split_membership(splits).to_csv(index=False, lineterminator="\n")
     if (results_dir / MEMBERSHIP_FILE).read_text(encoding="utf-8") != expected:
@@ -67,6 +69,8 @@ def evaluate_winners(results_dir: Path) -> pd.DataFrame:
         for feature_set, weather in FEATURE_SETS.items():
             winner = winners.loc[feature_set]
             configuration = winner["configuration"]
+            # Временной финалист обучается на всей истории до теста.
+            # Для случайных схем берём сохранённую модель, обученную на её 80%.
             if scheme == ROLLING:
                 model = make_model(candidates[configuration], weather)
                 model.fit(build_features(split.final_train, weather), split.final_train[TARGET])
@@ -119,6 +123,7 @@ def evaluate_winners(results_dir: Path) -> pd.DataFrame:
 
 
 def main() -> None:
+    """Запустить финальную оценку и напечатать метрики победителей."""
     parser = argparse.ArgumentParser(description="Evaluate each validation winner on its own test split.")
     parser.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
     args = parser.parse_args()

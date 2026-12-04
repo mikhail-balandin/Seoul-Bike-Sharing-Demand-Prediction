@@ -5,7 +5,7 @@ import streamlit as st
 
 from lshvetsov.data import SEOUL_TIMEZONE
 from lshvetsov.data.features import FEATURE_LABELS
-from lshvetsov.data.protocol import SCHEME_LABELS
+from lshvetsov.data.splits import SCHEME_LABELS
 from lshvetsov.streamlit_app.predict import load_model_schemes, predict_rentals
 
 
