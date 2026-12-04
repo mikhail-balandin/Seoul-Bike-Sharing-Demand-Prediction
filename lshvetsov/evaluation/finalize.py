@@ -16,7 +16,8 @@ from ..data.splits import (
 )
 from ..paths import RESULTS_DIR
 from ..validation.models import make_model
-from ..validation.train import baseline_predict, candidate_models, score_predictions, write_scores
+from ..validation.train import baseline_predict, candidate_models, write_scores
+from .metrics import score_predictions
 
 
 def scored_row(

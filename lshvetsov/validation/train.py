@@ -9,13 +9,14 @@ import pandas as pd
 from sklearn.base import RegressorMixin
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.linear_model import Lasso, LinearRegression, Ridge
-from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_error
+from sklearn.metrics import root_mean_squared_error
 
 from ..data import TARGET, load_hourly_data
 from ..data.features import FEATURE_SETS, build_features
 from ..data.splits import (
     MEMBERSHIP_FILE, ROLLING, VALIDATION_MODELS_FILE, make_splits, split_membership, validation_file,
 )
+from ..evaluation.metrics import score_predictions
 from ..paths import RESULTS_DIR
 from .models import HourlyMedian, MedianResidualBoosting, make_model
 
@@ -29,7 +30,6 @@ BOOSTING_GRID = {
     "learning_rate": (0.05, 0.1),
 }
 BOOSTING_FIXED = {"min_samples_leaf": 20, "early_stopping": False, "random_state": 42}
-PEAK_QUANTILE = 0.9
 
 
 def candidate_models() -> dict[str, RegressorMixin]:
@@ -66,18 +66,6 @@ def baseline_predict(train: pd.DataFrame, validation: pd.DataFrame) -> np.ndarra
     """Посчитать медианы на train и спрогнозировать часы из второй выборки."""
     model = HourlyMedian().fit(build_features(train, ()), train[TARGET])
     return model.predict(build_features(validation, ()))
-
-
-def score_predictions(actual: np.ndarray, predicted: np.ndarray) -> dict[str, float | int]:
-    """Посчитать RMSE, MAE, R² и RMSE по часам на уровне 90-го перцентиля спроса и выше."""
-    peaks = actual >= np.quantile(actual, PEAK_QUANTILE)
-    return {
-        "rmse": root_mean_squared_error(actual, predicted),
-        "mae": mean_absolute_error(actual, predicted),
-        "r2": r2_score(actual, predicted),
-        "peak_rmse": root_mean_squared_error(actual[peaks], predicted[peaks]),
-        "validation_hours": len(actual),
-    }
 
 
 def summarize_folds(

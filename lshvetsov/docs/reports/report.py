@@ -13,10 +13,11 @@ from ...data.splits import (
     MEMBERSHIP_FILE, MONTHLY, RANDOM, ROLLING, SCHEME_LABELS,
     TEST_METRICS_FILE, TEST_PREDICTIONS_FILE, validation_file,
 )
+from ...evaluation.metrics import PEAK_QUANTILE
 from ...experiments.peak_weights import RESULT_FILE as WEIGHT_RESULT_FILE
 from ...paths import RESULTS_DIR
 from ...validation.train import (
-    BOOSTING_FIXED, BOOSTING_GRID, LASSO_ALPHAS, LASSO_MAX_ITER, PEAK_QUANTILE, RIDGE_ALPHAS,
+    BOOSTING_FIXED, BOOSTING_GRID, LASSO_ALPHAS, LASSO_MAX_ITER, RIDGE_ALPHAS,
 )
 
 

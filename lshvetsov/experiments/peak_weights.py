@@ -8,9 +8,10 @@ from ..data import (
     TARGET, TIMESTAMP, VALIDATION_SCHEMES, load_hourly_data, split_november, split_operating_hours,
 )
 from ..data.features import ALL_WEATHER, build_features
+from ..evaluation.metrics import PEAK_QUANTILE, score_predictions
 from ..paths import RESULTS_DIR
 from ..validation.models import make_model
-from ..validation.train import PEAK_QUANTILE, candidate_models, score_predictions, write_scores
+from ..validation.train import candidate_models, write_scores
 
 
 BASE_CONFIGURATION = "hgb_200_24_0.1"
