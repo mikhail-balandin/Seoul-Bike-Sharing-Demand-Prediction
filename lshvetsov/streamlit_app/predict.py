@@ -10,7 +10,7 @@ import pandas as pd
 
 from ..data import SEOUL_TIMEZONE, TIMESTAMP
 from ..data.features import FEATURE_SETS, build_features
-from ..data.protocol import SCHEME_LABELS
+from ..data.splits import SCHEME_LABELS
 from ..paths import MODEL_DIR
 
 

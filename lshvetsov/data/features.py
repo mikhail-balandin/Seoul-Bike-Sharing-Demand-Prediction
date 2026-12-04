@@ -30,7 +30,9 @@ FEATURE_LABELS = {
 
 
 def build_features(data: pd.DataFrame, weather: tuple[str, ...]) -> pd.DataFrame:
+    """Выбрать погодные столбцы и добавить календарные признаки для каждого часа."""
     timestamps = data[TIMESTAMP].dt
+    # Синус и косинус сближают в пространстве признаков конец и начало года.
     days_in_year = np.where(timestamps.is_leap_year, 366, 365)
     annual_phase = 2 * np.pi * (timestamps.day_of_year - 1) / days_in_year
     return data.loc[:, list(weather)].assign(

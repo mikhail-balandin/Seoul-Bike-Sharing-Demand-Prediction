@@ -1,84 +1,33 @@
 import argparse
 import json
-from itertools import product
 from pathlib import Path
 
 import joblib
 import numpy as np
 import pandas as pd
 from sklearn.base import RegressorMixin
-from sklearn.ensemble import HistGradientBoostingRegressor
-from sklearn.linear_model import Lasso, LinearRegression, Ridge
-from sklearn.metrics import mean_absolute_error, r2_score, root_mean_squared_error
+from sklearn.metrics import root_mean_squared_error
 
 from ..data import TARGET, load_hourly_data
 from ..data.features import FEATURE_SETS, build_features
-from ..data.protocol import (
+from ..data.splits import (
     MEMBERSHIP_FILE, ROLLING, VALIDATION_MODELS_FILE, make_splits, split_membership, validation_file,
 )
+from ..evaluation.metrics import score_predictions
 from ..paths import RESULTS_DIR
-from .models import HourlyMedian, MedianResidualBoosting, make_model
-
-
-RIDGE_ALPHAS = (0.1, 1.0, 10.0, 100.0)
-LASSO_ALPHAS = (0.1, 1.0, 10.0, 100.0)
-LASSO_MAX_ITER = 20_000
-BOOSTING_GRID = {
-    "max_iter": (180, 200),
-    "max_leaf_nodes": (24, 31),
-    "learning_rate": (0.05, 0.1),
-}
-BOOSTING_FIXED = {"min_samples_leaf": 20, "early_stopping": False, "random_state": 42}
-PEAK_QUANTILE = 0.9
-
-
-def candidate_models() -> dict[str, RegressorMixin]:
-    candidates = {"linear": LinearRegression()}
-    candidates.update({f"ridge_{alpha:g}": Ridge(alpha=alpha) for alpha in RIDGE_ALPHAS})
-    candidates.update(
-        {f"lasso_{alpha:g}": Lasso(alpha=alpha, max_iter=LASSO_MAX_ITER) for alpha in LASSO_ALPHAS}
-    )
-    for iterations, leaves, rate in product(*BOOSTING_GRID.values()):
-        settings = dict(zip(BOOSTING_GRID, (iterations, leaves, rate)))
-        boosting = HistGradientBoostingRegressor(**settings, **BOOSTING_FIXED)
-        suffix = f"{iterations}_{leaves}_{rate:g}"
-        candidates[f"hgb_{suffix}"] = boosting
-        candidates[f"median_hgb_{suffix}"] = MedianResidualBoosting(boosting)
-    return candidates
-
-
-def model_parameters(estimator: RegressorMixin) -> dict[str, int | float | bool]:
-    if isinstance(estimator, MedianResidualBoosting):
-        estimator = estimator.regressor
-    params = estimator.get_params()
-    if isinstance(estimator, HistGradientBoostingRegressor):
-        return {key: params[key] for key in (*BOOSTING_GRID, *BOOSTING_FIXED)}
-    if isinstance(estimator, Ridge):
-        return {"alpha": params["alpha"], "fit_intercept": params["fit_intercept"]}
-    if isinstance(estimator, Lasso):
-        return {key: params[key] for key in ("alpha", "fit_intercept", "max_iter")}
-    return {"fit_intercept": params["fit_intercept"]}
+from .models import HourlyMedian, candidate_models, make_model, model_parameters
 
 
 def baseline_predict(train: pd.DataFrame, validation: pd.DataFrame) -> np.ndarray:
+    """Посчитать медианы на train и спрогнозировать часы из второй выборки."""
     model = HourlyMedian().fit(build_features(train, ()), train[TARGET])
     return model.predict(build_features(validation, ()))
-
-
-def score_predictions(actual: np.ndarray, predicted: np.ndarray) -> dict[str, float | int]:
-    peaks = actual >= np.quantile(actual, PEAK_QUANTILE)
-    return {
-        "rmse": root_mean_squared_error(actual, predicted),
-        "mae": mean_absolute_error(actual, predicted),
-        "r2": r2_score(actual, predicted),
-        "peak_rmse": root_mean_squared_error(actual[peaks], predicted[peaks]),
-        "validation_hours": len(actual),
-    }
 
 
 def summarize_folds(
     actual: dict[str, np.ndarray], predictions: dict[str, np.ndarray]
 ) -> dict[str, float | int]:
+    """Свести прогнозы всех фолдов в общие метрики и показать RMSE каждого фолда."""
     summary = score_predictions(
         np.concatenate(list(actual.values())),
         np.concatenate([predictions[name] for name in actual]),
@@ -94,6 +43,7 @@ def evaluate_scheme(
     *,
     retained: dict[str, tuple[str, RegressorMixin]] | None = None,
 ) -> pd.DataFrame:
+    """Оценить кандидатов по фолдам и при необходимости сохранить обученных победителей."""
     if retained is not None and len(folds) != 1:
         raise ValueError("A fitted winner can only be retained for a single validation split.")
     actual = {name: check[TARGET].to_numpy() for name, (_, check) in folds.items()}
@@ -140,10 +90,12 @@ def evaluate_scheme(
 
 
 def write_scores(data: pd.DataFrame, path: Path) -> None:
+    """Записать таблицу в CSV с одинаковой точностью и переводами строк."""
     data.to_csv(path, index=False, float_format="%.8f", lineterminator="\n")
 
 
 def main() -> None:
+    """Подобрать модели в каждой схеме и сохранить метрики и состав выборок."""
     parser = argparse.ArgumentParser(description="Select models using validation hours in each split.")
     parser.add_argument("--output-dir", type=Path, default=RESULTS_DIR)
     args = parser.parse_args()

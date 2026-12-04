@@ -8,9 +8,10 @@ from ..data import (
     TARGET, TIMESTAMP, VALIDATION_SCHEMES, load_hourly_data, split_november, split_operating_hours,
 )
 from ..data.features import ALL_WEATHER, build_features
+from ..evaluation.metrics import PEAK_QUANTILE, score_predictions
 from ..paths import RESULTS_DIR
-from ..validation.models import make_model
-from ..validation.train import PEAK_QUANTILE, candidate_models, score_predictions, write_scores
+from ..validation.models import candidate_models, make_model
+from ..validation.train import write_scores
 
 
 BASE_CONFIGURATION = "hgb_200_24_0.1"
@@ -20,18 +21,21 @@ PEAK_MULTIPLIERS = (2, 4)
 
 
 def recency_weights(train: pd.DataFrame, half_life_days: int) -> np.ndarray:
+    """Уменьшать вес часа вдвое каждые half_life_days от конца обучающего окна."""
     timestamps = train[TIMESTAMP]
     age_days = (timestamps.max() - timestamps) / pd.Timedelta(days=1)
     return np.exp2(-age_days.to_numpy() / half_life_days)
 
 
 def peak_weights(train: pd.DataFrame, multiplier: int) -> np.ndarray:
+    """Повысить вес часов с пиковым спросом по квантилю обучающей выборки."""
     demand = train[TARGET].to_numpy()
     threshold = np.quantile(demand, PEAK_QUANTILE)
     return np.where(demand >= threshold, float(multiplier), 1.0)
 
 
 def compare_weights(hourly: pd.DataFrame) -> pd.DataFrame:
+    """Сравнить равные веса с весами по давности и пикам на фолдах и в ноябре."""
     folds = {
         period.name: split_operating_hours(hourly, period)
         for period in VALIDATION_SCHEMES["rolling_cv"]
@@ -75,6 +79,7 @@ def compare_weights(hourly: pd.DataFrame) -> pd.DataFrame:
 
 
 def main() -> None:
+    """Запустить эксперимент с весами и сохранить метрики в CSV."""
     parser = argparse.ArgumentParser(description="Compare training weights for the full-weather boosting model.")
     parser.add_argument("--output-dir", type=Path, default=RESULTS_DIR)
     args = parser.parse_args()
