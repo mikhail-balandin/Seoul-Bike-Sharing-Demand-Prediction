@@ -1,3 +1,7 @@
 node_modules/
 dist/
 .slidev/
+
+!public/correlations.png
+!public/numeric-distributions.png
+!public/demand-ranges.png

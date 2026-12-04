@@ -1,4 +1,5 @@
 import argparse
+from base64 import b64encode
 import json
 from html import escape
 from pathlib import Path
@@ -145,6 +146,25 @@ def render_attempts(attempts: pd.DataFrame) -> str:
     return shown[list(columns)].rename(columns=columns).to_html(
         index=False, border=0, float_format=format_decimal
     )
+
+
+def render_fold_summary(attempts: pd.DataFrame) -> str:
+    finalists = attempts.sort_values(["rmse", "configuration"]).drop_duplicates("feature_set")
+    finalists = finalists.set_index("feature_set").loc[[*FEATURE_SETS, "baseline"]]
+    folds = finalists[list(FOLD_COLUMNS)]
+    table = pd.DataFrame({
+        "Сценарий": finalists.index.map(FEATURE_LABELS),
+        "RMSE по всем часам": finalists["rmse"],
+        "Среднее по фолдам": folds.mean(axis=1),
+        "Минимум": folds.min(axis=1),
+        "Максимум": folds.max(axis=1),
+    })
+    return table.to_html(index=False, border=0, float_format=format_decimal)
+
+
+def eda_image(filename: str) -> str:
+    image = TEMPLATE_PATH.parents[1] / "presentations/seoul-bike-demand/public" / filename
+    return "data:image/png;base64," + b64encode(image.read_bytes()).decode("ascii")
 
 
 def render_winners(metrics: pd.DataFrame) -> str:
@@ -326,10 +346,7 @@ def build_report(results_dir: Path) -> Path:
     membership = pd.read_csv(results_dir / MEMBERSHIP_FILE, keep_default_na=False)
     for frame in (predictions, membership):
         frame[TIMESTAMP] = pd.to_datetime(frame[TIMESTAMP], utc=True).dt.tz_convert(SEOUL_TIMEZONE)
-    validation_tables = {
-        f"{scheme}_table": render_attempts(pd.read_csv(results_dir / validation_file(scheme)))
-        for scheme in SCHEME_LABELS
-    }
+    attempts = {scheme: pd.read_csv(results_dir / validation_file(scheme)) for scheme in SCHEME_LABELS}
     rolling_training, rolling_validation, rolling_test = render_rolling_schedule(membership)
     template = Template(TEMPLATE_PATH.read_text(encoding="utf-8"))
     html = template.substitute(
@@ -352,7 +369,11 @@ def build_report(results_dir: Path) -> Path:
         boosting_rates=" / ".join(map(format_setting, BOOSTING_GRID["learning_rate"])),
         boosting_min_leaf=BOOSTING_FIXED["min_samples_leaf"],
         boosting_seed=BOOSTING_FIXED["random_state"],
-        **validation_tables,
+        fold_summary=render_fold_summary(attempts[ROLLING]),
+        rentals_image=eda_image("demand-ranges.png"),
+        numeric_image=eda_image("numeric-distributions.png"),
+        correlations_image=eda_image("correlations.png"),
+        **{f"{scheme}_table": render_attempts(rows) for scheme, rows in attempts.items()},
     )
     output_dir = TEMPLATE_PATH.parent if results_dir.resolve() == RESULTS_DIR else results_dir
     path = output_dir / "report.html"
