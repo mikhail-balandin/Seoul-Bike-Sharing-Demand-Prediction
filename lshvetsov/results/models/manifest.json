@@ -7,9 +7,9 @@
       "algorithm": "HistGradientBoostingRegressor",
       "configuration": "hgb_200_24_0.1",
       "parameters": {
-        "max_iter": 200,
         "max_leaf_nodes": 24,
         "learning_rate": 0.1,
+        "max_iter": 200,
         "min_samples_leaf": 20,
         "early_stopping": false,
         "random_state": 42
@@ -23,32 +23,32 @@
       "test_r2": -0.23712700194328962,
       "test_peak_rmse": 1083.251920693407,
       "is_winner": true,
-      "model_file": "rolling_cv_calendar_73e8743b55c9.joblib",
+      "model_file": "rolling_cv_calendar_3485259237d4.joblib",
       "weather_columns": []
     },
     {
       "scheme": "rolling_cv",
       "feature_set": "calendar_weather_basic",
       "algorithm": "MedianResidualBoosting",
-      "configuration": "median_hgb_180_31_0.05",
+      "configuration": "median_hgb_200_31_0.05",
       "parameters": {
-        "max_iter": 180,
         "max_leaf_nodes": 31,
         "learning_rate": 0.05,
+        "max_iter": 200,
         "min_samples_leaf": 20,
         "early_stopping": false,
         "random_state": 42
       },
       "train_hours": 7618,
       "validation_hours": 2578,
-      "validation_rmse": 341.15311796,
+      "validation_rmse": 341.25648369,
       "test_hours": 847,
-      "test_rmse": 330.21261014812126,
-      "test_mae": 251.0856004663262,
-      "test_r2": 0.5298292448220792,
-      "test_peak_rmse": 570.3490572633651,
+      "test_rmse": 329.42873014467597,
+      "test_mae": 249.9987545679402,
+      "test_r2": 0.5320588386603669,
+      "test_peak_rmse": 570.1639219795127,
       "is_winner": true,
-      "model_file": "rolling_cv_calendar_weather_basic_e3bd7e24f80b.joblib",
+      "model_file": "rolling_cv_calendar_weather_basic_0d8d7d38e6f2.joblib",
       "weather_columns": [
         "Temperature(°C)",
         "Wind speed (m/s)",
@@ -62,9 +62,9 @@
       "algorithm": "MedianResidualBoosting",
       "configuration": "median_hgb_200_31_0.1",
       "parameters": {
-        "max_iter": 200,
         "max_leaf_nodes": 31,
         "learning_rate": 0.1,
+        "max_iter": 200,
         "min_samples_leaf": 20,
         "early_stopping": false,
         "random_state": 42
@@ -78,7 +78,7 @@
       "test_r2": 0.5657140863945367,
       "test_peak_rmse": 588.3663818765607,
       "is_winner": true,
-      "model_file": "rolling_cv_calendar_weather_all_b1171fb8c72a.joblib",
+      "model_file": "rolling_cv_calendar_weather_all_f1070308d963.joblib",
       "weather_columns": [
         "Temperature(°C)",
         "Wind speed (m/s)",
@@ -95,9 +95,9 @@
       "algorithm": "HistGradientBoostingRegressor",
       "configuration": "hgb_200_31_0.1",
       "parameters": {
-        "max_iter": 200,
         "max_leaf_nodes": 31,
         "learning_rate": 0.1,
+        "max_iter": 200,
         "min_samples_leaf": 20,
         "early_stopping": false,
         "random_state": 42
@@ -111,7 +111,7 @@
       "test_r2": 0.8514159364459493,
       "test_peak_rmse": 344.70051255740265,
       "is_winner": true,
-      "model_file": "monthly_80_10_10_calendar_fc55b73634a9.joblib",
+      "model_file": "monthly_80_10_10_calendar_2b6b71ea89da.joblib",
       "weather_columns": []
     },
     {
@@ -120,9 +120,9 @@
       "algorithm": "HistGradientBoostingRegressor",
       "configuration": "hgb_200_31_0.1",
       "parameters": {
-        "max_iter": 200,
         "max_leaf_nodes": 31,
         "learning_rate": 0.1,
+        "max_iter": 200,
         "min_samples_leaf": 20,
         "early_stopping": false,
         "random_state": 42
@@ -136,7 +136,7 @@
       "test_r2": 0.9373568383413313,
       "test_peak_rmse": 239.17034608916032,
       "is_winner": true,
-      "model_file": "monthly_80_10_10_calendar_weather_basic_66da6972c43d.joblib",
+      "model_file": "monthly_80_10_10_calendar_weather_basic_60c96e36d047.joblib",
       "weather_columns": [
         "Temperature(°C)",
         "Wind speed (m/s)",
@@ -150,9 +150,9 @@
       "algorithm": "HistGradientBoostingRegressor",
       "configuration": "hgb_200_31_0.1",
       "parameters": {
-        "max_iter": 200,
         "max_leaf_nodes": 31,
         "learning_rate": 0.1,
+        "max_iter": 200,
         "min_samples_leaf": 20,
         "early_stopping": false,
         "random_state": 42
@@ -166,7 +166,7 @@
       "test_r2": 0.9437424259775385,
       "test_peak_rmse": 222.06187520727184,
       "is_winner": true,
-      "model_file": "monthly_80_10_10_calendar_weather_all_eea752874568.joblib",
+      "model_file": "monthly_80_10_10_calendar_weather_all_de04996d82d4.joblib",
       "weather_columns": [
         "Temperature(°C)",
         "Wind speed (m/s)",
@@ -183,9 +183,9 @@
       "algorithm": "HistGradientBoostingRegressor",
       "configuration": "hgb_200_31_0.1",
       "parameters": {
-        "max_iter": 200,
         "max_leaf_nodes": 31,
         "learning_rate": 0.1,
+        "max_iter": 200,
         "min_samples_leaf": 20,
         "early_stopping": false,
         "random_state": 42
@@ -199,7 +199,7 @@
       "test_r2": 0.8748514343479015,
       "test_peak_rmse": 305.44682372457663,
       "is_winner": true,
-      "model_file": "random_80_10_10_calendar_498e9829d4bf.joblib",
+      "model_file": "random_80_10_10_calendar_c85b362e1667.joblib",
       "weather_columns": []
     },
     {
@@ -208,9 +208,9 @@
       "algorithm": "HistGradientBoostingRegressor",
       "configuration": "hgb_200_31_0.1",
       "parameters": {
-        "max_iter": 200,
         "max_leaf_nodes": 31,
         "learning_rate": 0.1,
+        "max_iter": 200,
         "min_samples_leaf": 20,
         "early_stopping": false,
         "random_state": 42
@@ -224,7 +224,7 @@
       "test_r2": 0.9296139446374854,
       "test_peak_rmse": 207.333251577872,
       "is_winner": true,
-      "model_file": "random_80_10_10_calendar_weather_basic_481e6de1a0a5.joblib",
+      "model_file": "random_80_10_10_calendar_weather_basic_984873b79052.joblib",
       "weather_columns": [
         "Temperature(°C)",
         "Wind speed (m/s)",
@@ -238,9 +238,9 @@
       "algorithm": "HistGradientBoostingRegressor",
       "configuration": "hgb_200_31_0.1",
       "parameters": {
-        "max_iter": 200,
         "max_leaf_nodes": 31,
         "learning_rate": 0.1,
+        "max_iter": 200,
         "min_samples_leaf": 20,
         "early_stopping": false,
         "random_state": 42
@@ -254,7 +254,7 @@
       "test_r2": 0.9375022437124507,
       "test_peak_rmse": 183.86926872749575,
       "is_winner": true,
-      "model_file": "random_80_10_10_calendar_weather_all_ecaa843bd1e3.joblib",
+      "model_file": "random_80_10_10_calendar_weather_all_72e6e3318d3e.joblib",
       "weather_columns": [
         "Temperature(°C)",
         "Wind speed (m/s)",

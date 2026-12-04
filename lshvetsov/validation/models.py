@@ -17,11 +17,10 @@ RIDGE_ALPHAS = (0.1, 1.0, 10.0, 100.0)
 LASSO_ALPHAS = (0.1, 1.0, 10.0, 100.0)
 LASSO_MAX_ITER = 20_000
 BOOSTING_GRID = {
-    "max_iter": (180, 200),
     "max_leaf_nodes": (24, 31),
     "learning_rate": (0.05, 0.1),
 }
-BOOSTING_FIXED = {"min_samples_leaf": 20, "early_stopping": False, "random_state": 42}
+BOOSTING_FIXED = {"max_iter": 200, "min_samples_leaf": 20, "early_stopping": False, "random_state": 42}
 
 
 class HourlyMedian(RegressorMixin, BaseEstimator):
@@ -95,10 +94,9 @@ def candidate_models() -> dict[str, RegressorMixin]:
     candidates.update(
         {f"lasso_{alpha:g}": Lasso(alpha=alpha, max_iter=LASSO_MAX_ITER) for alpha in LASSO_ALPHAS}
     )
-    for iterations, leaves, rate in product(*BOOSTING_GRID.values()):
-        settings = dict(zip(BOOSTING_GRID, (iterations, leaves, rate)))
-        boosting = HistGradientBoostingRegressor(**settings, **BOOSTING_FIXED)
-        suffix = f"{iterations}_{leaves}_{rate:g}"
+    for leaves, rate in product(BOOSTING_GRID["max_leaf_nodes"], BOOSTING_GRID["learning_rate"]):
+        boosting = HistGradientBoostingRegressor(max_leaf_nodes=leaves, learning_rate=rate, **BOOSTING_FIXED)
+        suffix = f"{boosting.max_iter}_{leaves}_{rate:g}"
         candidates[f"hgb_{suffix}"] = boosting
         candidates[f"median_hgb_{suffix}"] = MedianResidualBoosting(boosting)
     return candidates

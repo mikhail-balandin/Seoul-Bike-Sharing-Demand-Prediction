@@ -160,7 +160,7 @@
             <tr><th scope="row">LinearRegression</th><td>Линейная зависимость спроса от входов.</td><td>Один вариант со свободным членом.</td></tr>
             <tr><th scope="row">Ridge</th><td>Эффект штрафа за большие коэффициенты.</td><td>Свободный член и четыре значения α ($ridge_alphas).</td></tr>
             <tr><th scope="row">Lasso</th><td>Регуляризация, которая может обнулять коэффициенты.</td><td>Свободный член, четыре значения α ($lasso_alphas) и до $lasso_max_iter итераций оптимизатора.</td></tr>
-            <tr><th scope="row">HistGradientBoostingRegressor</th><td>Нелинейные связи между признаками и спросом.</td><td>Восемь сочетаний. Итерации $boosting_iterations, максимум листьев $boosting_leaves, скорость обучения $boosting_rates. Минимум наблюдений в листе $boosting_min_leaf, seed $boosting_seed. Фиксированное число итераций.</td></tr>
+            <tr><th scope="row">HistGradientBoostingRegressor</th><td>Нелинейные связи между признаками и спросом.</td><td>Четыре сочетания числа листьев ($boosting_leaves) и скорости обучения ($boosting_rates). Во всех вариантах $boosting_iterations итераций и минимум $boosting_min_leaf наблюдений в листе, seed $boosting_seed.</td></tr>
             <tr><th scope="row">Медиана + поправка бустинга</th><td>Помогает ли явная опора на почасовой профиль спроса.</td><td>Та же сетка бустинга. Модель учится предсказывать отклонение от обучающей медианы по часу и типу дня. Для прогноза складываем медиану и поправку.</td></tr>
           </tbody>
         </table>

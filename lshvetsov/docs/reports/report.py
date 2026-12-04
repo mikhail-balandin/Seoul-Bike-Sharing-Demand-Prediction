@@ -347,7 +347,7 @@ def build_report(results_dir: Path) -> Path:
         ridge_alphas=" / ".join(map(format_setting, RIDGE_ALPHAS)),
         lasso_alphas=" / ".join(map(format_setting, LASSO_ALPHAS)),
         lasso_max_iter=f"{LASSO_MAX_ITER:,}".replace(",", " "),
-        boosting_iterations=" / ".join(map(format_setting, BOOSTING_GRID["max_iter"])),
+        boosting_iterations=BOOSTING_FIXED["max_iter"],
         boosting_leaves=" / ".join(map(format_setting, BOOSTING_GRID["max_leaf_nodes"])),
         boosting_rates=" / ".join(map(format_setting, BOOSTING_GRID["learning_rate"])),
         boosting_min_leaf=BOOSTING_FIXED["min_samples_leaf"],
