@@ -16,7 +16,7 @@ from ...data.splits import (
 from ...evaluation.metrics import PEAK_QUANTILE
 from ...experiments.peak_weights import RESULT_FILE as WEIGHT_RESULT_FILE
 from ...paths import RESULTS_DIR
-from ...validation.train import (
+from ...validation.models import (
     BOOSTING_FIXED, BOOSTING_GRID, LASSO_ALPHAS, LASSO_MAX_ITER, RIDGE_ALPHAS,
 )
 

@@ -15,8 +15,8 @@ from ..data.splits import (
     VALIDATION_MODELS_FILE, make_splits, split_membership, validation_file,
 )
 from ..paths import RESULTS_DIR
-from ..validation.models import make_model
-from ..validation.train import baseline_predict, candidate_models, write_scores
+from ..validation.models import candidate_models, make_model
+from ..validation.train import baseline_predict, write_scores
 from .metrics import score_predictions
 
 

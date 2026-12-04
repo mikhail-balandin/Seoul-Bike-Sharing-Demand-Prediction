@@ -1,14 +1,11 @@
 import argparse
 import json
-from itertools import product
 from pathlib import Path
 
 import joblib
 import numpy as np
 import pandas as pd
 from sklearn.base import RegressorMixin
-from sklearn.ensemble import HistGradientBoostingRegressor
-from sklearn.linear_model import Lasso, LinearRegression, Ridge
 from sklearn.metrics import root_mean_squared_error
 
 from ..data import TARGET, load_hourly_data
@@ -18,48 +15,7 @@ from ..data.splits import (
 )
 from ..evaluation.metrics import score_predictions
 from ..paths import RESULTS_DIR
-from .models import HourlyMedian, MedianResidualBoosting, make_model
-
-
-RIDGE_ALPHAS = (0.1, 1.0, 10.0, 100.0)
-LASSO_ALPHAS = (0.1, 1.0, 10.0, 100.0)
-LASSO_MAX_ITER = 20_000
-BOOSTING_GRID = {
-    "max_iter": (180, 200),
-    "max_leaf_nodes": (24, 31),
-    "learning_rate": (0.05, 0.1),
-}
-BOOSTING_FIXED = {"min_samples_leaf": 20, "early_stopping": False, "random_state": 42}
-
-
-def candidate_models() -> dict[str, RegressorMixin]:
-    """Собрать кандидатов для сравнения, включая бустинг с поправкой к медиане."""
-    candidates = {"linear": LinearRegression()}
-    candidates.update({f"ridge_{alpha:g}": Ridge(alpha=alpha) for alpha in RIDGE_ALPHAS})
-    candidates.update(
-        {f"lasso_{alpha:g}": Lasso(alpha=alpha, max_iter=LASSO_MAX_ITER) for alpha in LASSO_ALPHAS}
-    )
-    for iterations, leaves, rate in product(*BOOSTING_GRID.values()):
-        settings = dict(zip(BOOSTING_GRID, (iterations, leaves, rate)))
-        boosting = HistGradientBoostingRegressor(**settings, **BOOSTING_FIXED)
-        suffix = f"{iterations}_{leaves}_{rate:g}"
-        candidates[f"hgb_{suffix}"] = boosting
-        candidates[f"median_hgb_{suffix}"] = MedianResidualBoosting(boosting)
-    return candidates
-
-
-def model_parameters(estimator: RegressorMixin) -> dict[str, int | float | bool]:
-    """Выбрать значимые параметры модели для записи в таблицу сравнения."""
-    if isinstance(estimator, MedianResidualBoosting):
-        estimator = estimator.regressor
-    params = estimator.get_params()
-    if isinstance(estimator, HistGradientBoostingRegressor):
-        return {key: params[key] for key in (*BOOSTING_GRID, *BOOSTING_FIXED)}
-    if isinstance(estimator, Ridge):
-        return {"alpha": params["alpha"], "fit_intercept": params["fit_intercept"]}
-    if isinstance(estimator, Lasso):
-        return {key: params[key] for key in ("alpha", "fit_intercept", "max_iter")}
-    return {"fit_intercept": params["fit_intercept"]}
+from .models import HourlyMedian, candidate_models, make_model, model_parameters
 
 
 def baseline_predict(train: pd.DataFrame, validation: pd.DataFrame) -> np.ndarray:
