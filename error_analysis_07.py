@@ -13,7 +13,7 @@ import pandas as pd
 import seaborn as sns
 from sklearn.ensemble import HistGradientBoostingRegressor
 
-from eda_01 import df
+from data_loading import load_prepared_data
 from feature_engineering_02 import X, y, operating_df
 from modeling_utils import calculate_metrics, split_data
 
@@ -493,6 +493,7 @@ def write_report(
         ascending=False,
     ).head(5)
 
+    df = load_prepared_data()
     non_operating = df.loc[
         df["Functioning Day"] == "No"
     ]

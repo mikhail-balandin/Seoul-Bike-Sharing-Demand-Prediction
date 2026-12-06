@@ -15,7 +15,7 @@ from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import TimeSeriesSplit, train_test_split
 
-from eda_01 import load_prepared_data
+from data_loading import load_prepared_data
 from feature_engineering_02 import TARGET_COLUMN, build_features
 
 RANDOM_STATE = 42

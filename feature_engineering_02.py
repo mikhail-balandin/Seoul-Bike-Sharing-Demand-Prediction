@@ -1,6 +1,7 @@
 import numpy as np
 import pandas as pd
-from eda_01 import df
+
+from data_loading import load_prepared_data
 
 # Обучаем модель только на Functioning Day = yes
 # для Functioning Day = No прогнозируем 0
@@ -77,6 +78,7 @@ def build_features(data: pd.DataFrame) -> pd.DataFrame:
     return features
 
 # Обучаем модель только на рабочих часах проката
+df = load_prepared_data()
 operating_df = df.loc[
     df["Functioning Day"] == "Yes"
 ].copy()
