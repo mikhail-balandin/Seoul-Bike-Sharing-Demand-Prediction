@@ -14,7 +14,7 @@ import seaborn as sns
 from sklearn.ensemble import HistGradientBoostingRegressor
 
 from data_loading import load_prepared_data
-from feature_engineering_02 import X, y, operating_df
+from feature_engineering_02 import X, y, operating_df, with_median_imputation
 from modeling_utils import calculate_metrics, split_data
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -73,14 +73,14 @@ def fit_final_model():
     X_development = pd.concat([X_train, X_validation])
     y_development = pd.concat([y_train, y_validation])
 
-    model = HistGradientBoostingRegressor(
+    model = with_median_imputation(HistGradientBoostingRegressor(
         max_iter=200,
         learning_rate=0.05,
         max_leaf_nodes=31,
         min_samples_leaf=20,
         early_stopping=False,
         random_state=RANDOM_STATE,
-    )
+    ))
     model.fit(X_development, y_development)
 
     raw_predictions = model.predict(X_test)

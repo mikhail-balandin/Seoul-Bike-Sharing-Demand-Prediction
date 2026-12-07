@@ -1,5 +1,6 @@
 import numpy as np
 
+from feature_engineering_02 import with_median_imputation
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, mean_squared_error
 from sklearn.model_selection import train_test_split
@@ -39,7 +40,7 @@ def train_linear_model(
     clip=False,
 ):
     """Обучает LinearRegression и возвращает модель и прогнозы."""
-    model = LinearRegression()
+    model = with_median_imputation(LinearRegression())
 
     target = (
         np.log1p(y_train)

@@ -1,5 +1,7 @@
 import numpy as np
 import pandas as pd
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import make_pipeline
 
 from data_loading import load_prepared_data
 
@@ -76,6 +78,13 @@ def build_features(data: pd.DataFrame) -> pd.DataFrame:
     )
 
     return features
+
+
+def with_median_imputation(*steps):
+    """Запоминает медианы при fit и применяет их при predict."""
+    imputer = SimpleImputer(strategy="median").set_output(transform="pandas")
+    return make_pipeline(imputer, *steps)
+
 
 # Обучаем модель только на рабочих часах проката
 df = load_prepared_data()

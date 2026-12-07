@@ -7,7 +7,7 @@ import seaborn as sns
 
 from sklearn.ensemble import HistGradientBoostingRegressor
 
-from feature_engineering_02 import X, y, operating_df
+from feature_engineering_02 import X, y, operating_df, with_median_imputation
 from modeling_utils import (
     calculate_metrics,
     split_data,
@@ -51,14 +51,14 @@ def main():
     print(f"Development: {X_development.shape}")
     print(f"Test: {X_test.shape}")
 
-    final_model = HistGradientBoostingRegressor(
+    final_model = with_median_imputation(HistGradientBoostingRegressor(
         max_iter=200,
         learning_rate=0.05,
         max_leaf_nodes=31,
         min_samples_leaf=20,
         early_stopping=False,
         random_state=42,
-    )
+    ))
 
     final_model.fit(
         X_development,

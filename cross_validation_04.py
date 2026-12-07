@@ -4,7 +4,7 @@ import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.model_selection import KFold
 
-from feature_engineering_02 import X, y
+from feature_engineering_02 import X, y, with_median_imputation
 from modeling_utils import (
     calculate_metrics,
     split_data,
@@ -78,14 +78,14 @@ def main():
         )
 
         # HistGradientBoosting
-        boosting_model = HistGradientBoostingRegressor(
+        boosting_model = with_median_imputation(HistGradientBoostingRegressor(
             max_iter=200,
             learning_rate=0.05,
             max_leaf_nodes=31,
             min_samples_leaf=20,
             early_stopping=False,
             random_state=42,
-        )
+        ))
 
         boosting_model.fit(
             X_train_fold,

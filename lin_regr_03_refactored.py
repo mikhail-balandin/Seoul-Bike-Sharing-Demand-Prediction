@@ -90,8 +90,8 @@ def main():
     print("\nValidation comparison:")
     print(comparison.round(2))
 
-    print(f"\nRaw intercept: {raw_model.intercept_:.2f}")
-    print(f"Log intercept: {log_model.intercept_:.2f}")
+    print(f"\nRaw intercept: {raw_model[-1].intercept_:.2f}")
+    print(f"Log intercept: {log_model[-1].intercept_:.2f}")
 
 if __name__ == "__main__":
     main()
