@@ -15,8 +15,8 @@ from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import TimeSeriesSplit, train_test_split
 
-from eda_01 import load_prepared_data
-from feature_engineering_02 import TARGET_COLUMN, build_features
+from data_loading import load_prepared_data
+from feature_engineering_02 import TARGET_COLUMN, build_features, with_median_imputation
 
 RANDOM_STATE = 42
 
@@ -38,7 +38,6 @@ def load_frame() -> tuple[pd.DataFrame, np.ndarray, pd.Series, np.ndarray]:
     operating = raw["Functioning Day"].eq("Yes").to_numpy()
 
     assert len(features) == len(target) == len(dates)
-    assert not features.isna().any().any()
     return features, target, dates, operating
 
 
@@ -99,20 +98,20 @@ def _fit_predict(
     if model_name == "baseline":
         operating_predictions = np.full(len(eval_operating), y_train.mean())
     elif model_name == "linear":
-        model = LinearRegression().fit(x_train, y_train)
+        model = with_median_imputation(LinearRegression()).fit(x_train, y_train)
         operating_predictions = np.clip(model.predict(x_eval), 0.0, None)
     elif model_name == "linear-log":
-        model = LinearRegression().fit(x_train, np.log1p(y_train))
+        model = with_median_imputation(LinearRegression()).fit(x_train, np.log1p(y_train))
         operating_predictions = np.expm1(model.predict(x_eval))
     elif model_name == "hist-gradient-boosting":
-        model = HistGradientBoostingRegressor(
+        model = with_median_imputation(HistGradientBoostingRegressor(
             max_iter=200,
             learning_rate=0.05,
             max_leaf_nodes=31,
             min_samples_leaf=20,
             early_stopping=False,
             random_state=RANDOM_STATE,
-        ).fit(x_train, y_train)
+        )).fit(x_train, y_train)
         operating_predictions = np.clip(model.predict(x_eval), 0.0, None)
     else:
         raise ValueError(f"Unknown model: {model_name}")
