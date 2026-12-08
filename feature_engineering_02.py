@@ -19,7 +19,6 @@ def build_features(data: pd.DataFrame) -> pd.DataFrame:
     features = data[WEATHER_COLUMNS].copy()
     features["Humidity(%)"] = features["Humidity(%)"].astype(float).replace(0, np.nan)
     features["IsRainy"] = data["Rainfall(mm)"].gt(0).astype("int8")
-    features["IsHoliday"] = data["Holiday"].eq("Holiday").astype("int8")
 
     date = data["Date"].dt
     days_in_year = np.where(date.is_leap_year, 366, 365)
@@ -30,8 +29,9 @@ def build_features(data: pd.DataFrame) -> pd.DataFrame:
     # Фиксированные календарные категории известны и при прогнозе одного часа.
     features["Hour"] = pd.Categorical(data["Hour"], categories=range(24))
     features["DayOfWeek"] = pd.Categorical(date.day_of_week, categories=range(7))
-    weekend_hour = data["Hour"].where(date.day_of_week >= 5, -1)
-    features["Weekend_Hour"] = pd.Categorical(weekend_hour, categories=range(-1, 24))
+    is_day_off = (date.day_of_week >= 5) | data["Holiday"].eq("Holiday")
+    day_off_hour = data["Hour"].where(is_day_off, -1)
+    features["DayOff_Hour"] = pd.Categorical(day_off_hour, categories=range(-1, 24))
     features = pd.get_dummies(features, dtype="int8")
     if TARGET_COLUMN in data:
         features[TARGET_COLUMN] = data[TARGET_COLUMN]
