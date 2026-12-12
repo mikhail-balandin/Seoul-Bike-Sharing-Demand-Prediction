@@ -1,4 +1,5 @@
 import numpy as np
+import pandas as pd
 
 from feature_engineering_02 import with_median_imputation
 from sklearn.linear_model import LinearRegression
@@ -97,3 +98,21 @@ def calculate_metrics(
         )
 
     return metrics
+
+
+RANDOM_STATE = 42
+BOOSTING_DEFAULTS = {"min_samples_leaf": 20, "early_stopping": False}
+
+
+def split_by_date(
+    dates: pd.Series, day_off: pd.Series, random_state: int = RANDOM_STATE,
+) -> tuple[pd.Index, pd.Index, pd.Index]:
+    """Возвращает индексы строк train / validation / test в пропорции 60/20/20 по датам."""
+    day_types = day_off.groupby(dates).first()
+    train, remaining = train_test_split(
+        day_types.index, test_size=0.4, stratify=day_types, random_state=random_state,
+    )
+    validation, test = train_test_split(
+        remaining, test_size=0.5, stratify=day_types.loc[remaining], random_state=random_state,
+    )
+    return tuple(dates.index[dates.isin(part)] for part in (train, validation, test))
