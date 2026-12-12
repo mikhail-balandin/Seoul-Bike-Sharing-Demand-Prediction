@@ -6,7 +6,7 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-from error_analysis_07 import (
+from notebooks.error_diagnostics import (
     build_calibration,
     build_top_errors,
     summarize_errors,
@@ -40,7 +40,7 @@ class ErrorAnalysisTests(unittest.TestCase):
     def test_summarize_errors_calculates_metrics(self) -> None:
         results = make_results()
 
-        with patch("error_analysis_07.MIN_GROUP_SIZE", 2):
+        with patch("notebooks.error_diagnostics.MIN_GROUP_SIZE", 2):
             summary = summarize_errors(results, "Group")
 
         self.assertEqual(summary.loc["A", "Observations"], 2)
@@ -59,7 +59,7 @@ class ErrorAnalysisTests(unittest.TestCase):
     def test_summarize_errors_marks_small_groups(self) -> None:
         results = make_results()
 
-        with patch("error_analysis_07.MIN_GROUP_SIZE", 3):
+        with patch("notebooks.error_diagnostics.MIN_GROUP_SIZE", 3):
             summary = summarize_errors(results, "Group")
 
         self.assertFalse(summary["Reliable"].any())
