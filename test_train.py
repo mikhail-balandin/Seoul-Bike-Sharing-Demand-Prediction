@@ -8,7 +8,7 @@ import numpy as np
 from data_loading import load_prepared_data
 from features import TARGET_COLUMN, WEATHER_COLUMNS, build_features, is_day_off
 from modeling_utils import split_by_date
-from train import predict_demand
+from train import MODEL_PARAMS, fit_model, predict_demand
 
 
 class TrainingTests(unittest.TestCase):
@@ -56,6 +56,13 @@ class TrainingTests(unittest.TestCase):
         self.assertEqual(features["IsRainy"].tolist(), [0, 1])
         self.assertTrue(np.isnan(features["Humidity(%)"].iloc[0]))
         self.assertEqual(features["Humidity(%)"].iloc[1], 67)
+
+    def test_tree_models_are_available_and_reproducible(self):
+        for model_name in ("DecisionTree", "RandomForest"):
+            self.assertEqual(MODEL_PARAMS[model_name]["random_state"], 42)
+
+        with self.assertRaisesRegex(ValueError, "Неизвестная модель"):
+            fit_model(self.operating, "UnknownModel")
 
     def test_predict_clips_negative_values_and_skips_closed_hours(self):
         columns = ["Date", "Hour", "Holiday", "Functioning Day", *WEATHER_COLUMNS]
