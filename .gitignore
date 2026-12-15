@@ -1,8 +1,6 @@
-venv
+venv/
 .env
-*png
-!figures/*.png
-.idea
-
-__pycache__
+.idea/
+__pycache__/
 .ipynb_checkpoints/
+*.png
