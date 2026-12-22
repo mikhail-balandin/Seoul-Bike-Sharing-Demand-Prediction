@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 335" font-family="Arial, sans-serif">
+<text x="53" y="301.0" font-size="18" text-anchor="end" fill="#47625e" font-weight="400">0</text>
+<path d="M65 295.0 L1109 295.0" fill="none" stroke="#d3e2dc" stroke-width="1" stroke-dasharray="" />
+<text x="53" y="233.5" font-size="18" text-anchor="end" fill="#47625e" font-weight="400">350</text>
+<path d="M65 227.5 L1109 227.5" fill="none" stroke="#d3e2dc" stroke-width="1" stroke-dasharray="" />
+<text x="53" y="166.0" font-size="18" text-anchor="end" fill="#47625e" font-weight="400">700</text>
+<path d="M65 160.0 L1109 160.0" fill="none" stroke="#d3e2dc" stroke-width="1" stroke-dasharray="" />
+<text x="53" y="98.5" font-size="18" text-anchor="end" fill="#47625e" font-weight="400">1 050</text>
+<path d="M65 92.5 L1109 92.5" fill="none" stroke="#d3e2dc" stroke-width="1" stroke-dasharray="" />
+<text x="53" y="31.0" font-size="18" text-anchor="end" fill="#47625e" font-weight="400">1 400</text>
+<path d="M65 25.0 L1109 25.0" fill="none" stroke="#d3e2dc" stroke-width="1" stroke-dasharray="" />
+<rect x="78" y="246.95938940092165" width="60" height="48.04061059907835" fill="#5083ac" rx="5"/>
+<text x="108" y="236.95938940092165" font-size="20" text-anchor="middle" fill="#0c332e" font-weight="700">249</text>
+<text x="108" y="324" font-size="20" text-anchor="middle" fill="#47625e" font-weight="400">дек</text>
+<rect x="165" y="256.11595622119813" width="60" height="38.88404377880187" fill="#5083ac" rx="5"/>
+<text x="195" y="246.11595622119813" font-size="20" text-anchor="middle" fill="#0c332e" font-weight="700">202</text>
+<text x="195" y="324" font-size="20" text-anchor="middle" fill="#47625e" font-weight="400">янв</text>
+<rect x="252" y="251.42547831632652" width="60" height="43.57452168367348" fill="#5083ac" rx="5"/>
+<text x="282" y="241.42547831632652" font-size="20" text-anchor="middle" fill="#0c332e" font-weight="700">226</text>
+<text x="282" y="324" font-size="20" text-anchor="middle" fill="#47625e" font-weight="400">фев</text>
+<rect x="339" y="196.3437211981567" width="60" height="98.65627880184331" fill="#389979" rx="5"/>
+<text x="369" y="186.3437211981567" font-size="20" text-anchor="middle" fill="#0c332e" font-weight="700">512</text>
+<text x="369" y="324" font-size="20" text-anchor="middle" fill="#47625e" font-weight="400">мар</text>
+<rect x="426" y="149.7400554187192" width="60" height="145.2599445812808" fill="#389979" rx="5"/>
+<text x="456" y="139.7400554187192" font-size="20" text-anchor="middle" fill="#0c332e" font-weight="700">753</text>
+<text x="456" y="324" font-size="20" text-anchor="middle" fill="#47625e" font-weight="400">апр</text>
+<rect x="513" y="105.60142857142858" width="60" height="189.39857142857142" fill="#389979" rx="5"/>
+<text x="543" y="95.60142857142858" font-size="20" text-anchor="middle" fill="#0c332e" font-weight="700">982</text>
+<text x="543" y="324" font-size="20" text-anchor="middle" fill="#47625e" font-weight="400">май</text>
+<rect x="600" y="54.76241071428572" width="60" height="240.23758928571428" fill="#efaa4b" rx="5"/>
+<text x="630" y="44.76241071428572" font-size="20" text-anchor="middle" fill="#0c332e" font-weight="700">1 246</text>
+<text x="630" y="324" font-size="20" text-anchor="middle" fill="#47625e" font-weight="400">июн</text>
+<rect x="687" y="104.61578341013828" width="60" height="190.38421658986172" fill="#efaa4b" rx="5"/>
+<text x="717" y="94.61578341013828" font-size="20" text-anchor="middle" fill="#0c332e" font-weight="700">987</text>
+<text x="717" y="324" font-size="20" text-anchor="middle" fill="#47625e" font-weight="400">июл</text>
+<rect x="774" y="126.02007488479262" width="60" height="168.97992511520738" fill="#efaa4b" rx="5"/>
+<text x="804" y="116.02007488479262" font-size="20" text-anchor="middle" fill="#0c332e" font-weight="700">876</text>
+<text x="804" y="324" font-size="20" text-anchor="middle" fill="#47625e" font-weight="400">авг</text>
+<rect x="861" y="86.80947802197804" width="60" height="208.19052197802196" fill="#c77250" rx="5"/>
+<text x="891" y="76.80947802197804" font-size="20" text-anchor="middle" fill="#0c332e" font-weight="700">1 080</text>
+<text x="891" y="324" font-size="20" text-anchor="middle" fill="#47625e" font-weight="400">сен</text>
+<rect x="948" y="106.29726100966701" width="60" height="188.702738990333" fill="#c77250" rx="5"/>
+<text x="978" y="96.29726100966701" font-size="20" text-anchor="middle" fill="#0c332e" font-weight="700">978</text>
+<text x="978" y="324" font-size="20" text-anchor="middle" fill="#47625e" font-weight="400">окт</text>
+<rect x="1035" y="156.3943452380952" width="60" height="138.6056547619048" fill="#c77250" rx="5"/>
+<text x="1065" y="146.3943452380952" font-size="20" text-anchor="middle" fill="#0c332e" font-weight="700">719</text>
+<text x="1065" y="324" font-size="20" text-anchor="middle" fill="#47625e" font-weight="400">ноя</text>
+</svg>

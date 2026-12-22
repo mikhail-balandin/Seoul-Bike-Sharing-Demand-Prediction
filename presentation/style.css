@@ -1,0 +1,268 @@
+@font-face{font-family:inter;font-style:normal;font-weight:200 800;src:url('/inter-latin-wght-normal.woff2') format('woff2');}
+@font-face{font-family:inter;font-style:normal;font-weight:200 800;src:url('/inter-cyrillic-wght-normal.woff2') format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:manrope;font-style:normal;font-weight:200 800;src:url('/manrope-latin-wght-normal.woff2') format('woff2');}
+@font-face{font-family:manrope;font-style:normal;font-weight:200 800;src:url('/manrope-cyrillic-wght-normal.woff2') format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+.sheet{--ink:#0b342f;--jade:#007858;--muted:#49665f;--rule:#cddfd7;--mint:#dff3e9;--lime:#cbf580;--paper:#fafbf6;--orange:#b74825;position:relative;width:1280px;height:720px;background:var(--paper);color:var(--ink);padding:36px 65px;font:400 22px/1.4 inter,sans-serif;letter-spacing:-.018em}
+.sheet *{box-sizing:border-box}
+.sheet header,.brand,.sheet footer,.period,.sign,.legend,.chartlabel,.extra,.mockhead,.params,.gain,.seasonrow,.github,.fields{display:flex;align-items:center}
+.sheet header,.intro,.sheet th,.sheet header small,.flow small,.mockhead small{font-size:16px;text-transform:uppercase;font-weight:700;letter-spacing:.085em;color:var(--jade)}
+.sheet .mark{width:53px;display:block}
+.sheet header .mark{width:44px;margin-right:17px}
+.sheet header small{margin-left:auto;font-size:17px;color:var(--muted)}
+.sheet h1,.sheet h3,.sheet strong,.sheet .member b,.sheet .flow b{font-family:manrope,sans-serif;font-weight:800;letter-spacing:-.036em;color:var(--ink);line-height:1.15;margin:0}
+.sheet h1{font-size:48px;margin:25px 0 32px;line-height:1.16}
+.sheet h3{font-size:26px;margin-bottom:12px;letter-spacing:-.025em}
+.sheet b{font-weight:690}
+.sheet a{border:none!important;color:var(--jade);text-decoration:none;font-weight:650;cursor:pointer}
+.sheet a:hover{color:var(--orange);background:transparent}
+.sheet footer{position:absolute;bottom:31px;left:65px;right:65px;gap:34px;padding-top:14px;border-top:1px solid var(--rule);font-size:18px}
+.sheet footer a:last-child:not(:only-child){margin-left:auto}
+.s4 footer a:last-child{margin-left:0!important}
+.sheet .cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.sheet .note,.sheet .caution{border-left:5px solid var(--jade);padding:12px 20px;background:var(--mint);font-size:21px;line-height:1.35}
+.sheet .caution{border-color:#dd7845;background:#faecdd}
+.sheet .lead{font-size:27px;max-width:1050px;line-height:1.4;color:var(--muted)}
+.sheet .caption{color:var(--muted);font-size:18px}
+.sheet .chartlabel{font-size:21px;color:var(--muted);font-weight:550;justify-content:space-between}
+.sheet .dt{border-collapse:collapse;width:100%;font-size:20px;line-height:1.28;letter-spacing:-.018em;margin:0}
+.sheet .dt :is(th,td){padding:10px 12px;text-align:left;border-bottom:1px solid var(--rule)}
+.sheet .dt tr{border:0}
+.sheet .dt th{font-size:15px;letter-spacing:.052em}
+.sheet .dt td:first-child{font-weight:650}
+.sheet .numtbl :is(td,th):not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.sheet .numtbl tr:last-child{background:var(--mint);color:var(--jade);font-weight:700}
+.sheet .legend{gap:28px;color:var(--muted);font-size:18px}
+.legend span:before,.splitcols i{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:#007858;margin-right:9px}
+.legend span+span:before{background:#cb512c}
+/* Обложка и команда */
+.sheet.s1,.sheet.s12{padding:58px 65px;background:#eff6e9}
+.photo{position:absolute;right:0;top:0;width:563px;height:720px;object-fit:cover;border-bottom-left-radius:200px;object-position:45% 50%}
+.brand{font:800 24px manrope;gap:18px}
+.intro{margin:126px 0 25px;font-size:18px}
+.sheet.s1 h1,.sheet.s12 h1{font-size:73px;letter-spacing:-.05em;line-height:1.085;margin:0 0 32px}
+.sheet.s1 em{font-style:normal;color:var(--jade)}
+.subhero{font-size:25px;color:var(--muted)}
+.sign{width:584px;justify-content:space-between;font-size:20px;position:absolute;bottom:54px;border-top:1px solid #bfd4c7;padding-top:18px;font-weight:650}
+.sign span{font-weight:450;color:var(--muted)}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.member{border:1px solid var(--rule);border-radius:23px;padding:26px 28px;background:white}
+.member span{display:flex;justify-content:center;align-items:center;width:72px;height:72px;border-radius:50%;background:var(--mint);font:800 25px manrope;color:var(--jade)}
+.member:first-child{background:var(--ink)}
+.sheet .member b{display:block;font-size:25px;margin:25px 0 7px}
+.member small{font-size:19px;color:var(--muted)}
+.sheet .member:first-child b,.member:first-child small{color:#fff}
+.member:first-child span{background:var(--lime);color:var(--ink)}
+/* Задача и наблюдения */
+.flow{display:grid;grid-template-columns:1fr 50px .85fr 50px 1fr;align-items:center;margin:46px 0 40px}
+.flow div{background:var(--mint);border-radius:24px;padding:26px;height:200px}
+.flow i{text-align:center;font-style:normal;font-size:34px;color:var(--jade)}
+.flow div:last-child,.testpanel,.protocol{background:var(--ink);color:white}
+.sheet .flow div:last-child b,.sheet .protocol h3,.sheet .testpanel h3{color:white}
+.flow div:last-child small{color:var(--lime)}
+.sheet .flow b{display:block;font-size:28px;margin:20px 0 10px}
+.flow span{display:block;font-size:20px}
+.period{gap:18px;font-size:23px}
+.period span{margin-left:auto;color:var(--muted)}
+.sheet .period strong,.sheet .gain strong{font-size:45px;color:var(--jade)}
+.insights{align-items:center;margin:12px 0 26px}
+.insights .legend{margin:15px 0}
+.facts>div{display:grid;grid-template-columns:123px 1fr;min-height:87px;align-items:center;border-bottom:1px solid var(--rule);font-size:20px}
+.facts>div:last-child{border:0}
+.sheet .facts strong{font-size:32px;color:var(--jade)}
+.sheet .prepare{grid-template-columns:1.65fr 1fr;align-items:center;margin-bottom:18px}
+.steps>div{padding:14px 0;border-bottom:1px solid var(--rule);font-size:20.5px}
+.steps>div:first-child{padding-top:0}.steps>div:last-child{border:0}
+.steps h3,.wheel h3{margin-bottom:6px}
+.wheel{background:#edf4ec;border-radius:24px;padding:10px 26px 22px;font-size:19px;text-align:center}
+.wheel img{width:293px;margin:0 auto 8px}
+/* Разбиение и модели */
+.splitintro{font-size:24px;max-width:1090px}
+.timeline,.splitcols{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:35px 0 40px}
+.timeline>div{font-size:20px}
+.timeline span{float:right;font-size:18px;color:var(--orange)}
+.months{display:flex;background:linear-gradient(90deg,#acdccc 84.6%,#ffb183 84.6%);margin-top:12px;border-radius:8px;overflow:hidden}
+.months i{flex:1;padding:12px 0;text-align:center;font-size:19px;font-style:normal;font-weight:600}
+.months i+i{border-left:2px solid var(--paper)}
+.splitcols{grid-template-columns:1fr 1fr;gap:48px;font-size:21px;line-height:1.45}
+.splitcols h3{font-size:24px}.splitcols i{background:#58b39b}.splitcols>div+div i{background:#f19057}
+.sheet .choose{grid-template-columns:1.33fr 1fr;gap:30px;margin-bottom:19px}
+.choose td:first-child{width:35%}
+.sheet .protocol,.testpanel{padding:26px 28px;border-radius:24px}
+.protocol ol{padding-left:25px;list-style:decimal;margin:0;font-size:20px}
+.protocol li{margin-top:14px;padding-left:4px}
+.protocol li::marker{color:var(--lime);font-weight:650}
+.sheet.s7 .note{font-size:20px}
+.params{font-size:21px;font-weight:670;gap:18px;margin-bottom:28px}
+.params span{color:var(--muted);font-weight:500;border-left:1px solid var(--rule);padding-left:20px}
+.sheet .winner,.sheet .perm{grid-template-columns:1.46fr 1fr;gap:42px}
+.bars{margin-top:20px}
+.bars>div{display:grid;grid-template-columns:211px 1fr 80px;align-items:center;gap:9px;font-size:19px;margin:13px 0}
+.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.bars i{background:#a7d3c4;border-radius:0 6px 6px 0;height:21px}
+.winner .bars>div:first-child i{background:#99aba7}
+.winner .bars>div:last-child i,.perm .bars>div:nth-child(-n+2) i{background:var(--jade)}
+.gain{gap:14px;margin-top:21px;border-top:1px solid var(--rule);padding-top:10px;font-size:20px}
+.testpanel{font-size:21px}
+.sheet .testpanel strong{color:var(--lime);font-size:79px;line-height:1.04}
+.metrics{display:flex;justify-content:space-between;margin:22px 0 16px;padding:16px 0;border-top:1px solid #4b6860;border-bottom:1px solid #4b6860}
+.metrics span,.testpanel small{font-size:17px;color:#d3ebe1}.metrics b{display:block;font-size:25px;color:white}
+.testpanel small{display:block}
+
+/* Рекомендации и развитие */
+.sheet.s10 .lead{font-size:23px}
+.sheet .advice{margin:28px 0 22px;font-size:21px}
+.sheet .advice td{padding:14px 12px}
+.advice td:first-child{width:20%;color:var(--jade)}.advice td:nth-child(2){width:40%}
+.sheet.s11 h1,.sheet.s20 h1{font-size:44px}
+.future>div{font-size:21px}.future h3{font-size:26px;color:var(--jade)}
+.future .chartlabel{font-size:18px;margin:24px 0 0}
+.future .priority{border-left:5px solid var(--orange);padding-left:15px;font-size:20px;margin-top:14px}
+.mock{background:white;border:1px solid var(--rule);border-radius:20px;padding:16px 22px;margin-top:18px;box-shadow:0 8px 18px #0b342f09}
+.mockhead{font-weight:730;font-size:19px;gap:12px}.mockhead small{margin-left:auto;font-size:13px}
+.sheet .mockhead .mark{width:34px}
+.fields{gap:10px;margin:14px 0 7px}.fields span{background:#eff5f2;padding:7px 15px;font-size:16px;border-radius:7px}
+.mock>small{display:block;font-size:16px;font-weight:600}
+.mock>img{margin:0 auto;width:445px}
+.sheet.s12 h1{margin-top:84px}
+.sheet .github{margin:45px 0;gap:20px;font-size:21px;width:392px}
+.github img{width:145px;height:145px}.github b{font-size:24px;color:var(--ink)}
+.extra{gap:22px;font-size:17px}
+.s12 .photo{border-radius:190px 0 0 0;object-position:60% 50%}
+/* Графики и таблицы приложения */
+.wideplot{display:block;width:100%;margin:16px 0 24px}
+.seasonrow{margin:10px 0 15px;justify-content:space-around;font-size:21px}
+.seasonrow b{font-size:25px;margin-left:6px}
+.s13 .wideplot{width:1050px;margin:6px auto}
+.s13 .note,.s14 .note{padding:10px 17px;font-size:20px}
+.s14 .wideplot{width:1090px;margin:15px auto 25px}
+.plots img{height:304px;width:100%;object-fit:contain}
+.plots{margin:36px 0 32px}
+.plots .caption{text-align:center;margin-top:4px}
+.plots h3{font-size:24px}
+.s17 h1{margin-bottom:16px}
+.s17 h3{margin:26px 0 12px;font-size:23px}
+.sheet.s17 .dt td,.sheet.s17 .dt th{padding:7px 13px}
+.sheet.s17 .dt td{font-size:19px}
+.s17 .numtbl tr:last-child td:last-child{background:var(--jade);color:white}
+.sheet .breakdown{grid-template-columns:1.45fr 1fr;align-items:center}
+.s18 .wideplot{margin:14px 0 18px}
+.sheet.s18 .dt td,.sheet.s18 .dt th{padding:7px 9px}
+.breakdown .caption{margin-top:22px}
+.sheet .perm{margin-bottom:17px}
+.perm .bars>div{margin:10px 0}
+.filter{align-self:start;padding:24px;background:#edf4ec;border-radius:20px;font-size:20px}
+.filter .dt{margin:18px 0}
+.s20 .numtbl{margin:21px 0 24px;font-size:22px}
+.s20 .caption{margin-top:18px}
+
+.s6 .timeline{margin:28px 0 30px;gap:23px}
+.s6 .splitcols{margin:30px 0}
+.foldstrip,.weeks{display:flex;gap:5px;margin:13px 0 6px}
+.foldstrip i,.weeks i{flex:1;border-radius:5px;background:#acdccc;text-align:center;line-height:31px;font-size:16px;font-style:normal;height:31px}
+.foldstrip i:last-child{background:#006e54}
+.weeks i{background:#ffdbc0}.weeks i:nth-child(7){margin-right:8px}
+.s6 .splitcols .caption{font-size:17px}
+.sheet.s7 h1,.sheet.s8 h1,.sheet.s10 h1,.sheet.s18 h1,.sheet.s19 h1,.sheet.s20 h1{margin-bottom:20px}
+.s8 .params{margin-bottom:21px}
+.sheet .advice{margin:17px 0 18px}
+.sheet .advice td{padding:12px}
+.sheet .github{width:530px}
+.sheet .github b{white-space:nowrap}
+.s14 .wideplot{width:1060px;margin:11px auto 16px}
+.sheet .plots{margin:22px 0}
+.sheet .plots img{height:284px}
+.sheet.s17 h3{margin-top:18px}
+.sheet.s17 .dt td,.sheet.s17 .dt th{padding:6.5px 13px}
+.s18 .wideplot{margin:9px auto 15px;width:1090px}
+.sheet.s18 .dt td,.sheet.s18 .dt th{padding:5.5px 9px}
+.perm .bars>div{margin:8px 0}
+.sheet .perm{margin-bottom:13px}
+.sheet.s20 .numtbl{margin:16px 0}
+.s6 .splitcols :is(.weeks,.foldstrip) i{margin:0}
+.s6 .splitcols .foldstrip i:last-child{color:white;font-weight:600}
+.s6 .splitcols .weeks i{background:#ffdbc0}
+.s6 .splitcols .weeks i:nth-child(7){margin-right:8px}
+.s6 .splitcols .weeks :is(i:nth-child(7n + 3),i:nth-child(7n + 4)){background:#ffad7d}
+/* Панель Slidev открывается у нижнего края, не перекрывая ссылки на приложение. */
+.absolute.bottom-0.left-0.opacity-0:has(> nav .slidev-icon-btn):not(:hover):not(:focus-within){clip-path:inset(calc(100% - 12px) 0 0)}
+
+/* Дополнения к защите по четырём самостоятельным ноутбукам. */
+.sheet.s8 h1,.sheet.s9 h1{font-size:43px}
+.s6 .caution{font-size:18px}
+.s6 .splitcols{margin:22px 0}
+.s6 .timeline{margin:24px 0}
+.s6 footer{bottom:24px}
+.s6 .splitcols h3{font-size:22px}
+.s6 .splitintro{font-size:23px}
+.s6 .splitcols{font-size:19px}
+.sheet .peakgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:42px;margin-top:4px}
+.peakgrid h3{font-size:24px;margin-bottom:14px}
+.novplot{width:100%;height:230px;object-fit:contain}
+.peakgrid p{font-size:21px;margin:0 0 15px}
+.peakgrid p.caption{font-size:18px;margin-top:6px}
+.peaktext p{line-height:1.5}
+.peakstats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:19px;border-top:1px solid var(--rule);padding-top:14px;gap:20px}
+.peakstats small{font-size:17px;color:var(--muted);display:block}
+.peakstats b{font-size:27px;color:var(--jade);display:block;margin-top:5px}
+.peaklimit{margin-top:13px;font-size:17px!important}
+.customergrid{display:grid;grid-template-columns:.85fr 1.4fr;gap:42px;margin-bottom:23px}
+.customergrid .testpanel strong{font-size:72px}
+.plainlist{list-style:disc;padding-left:24px;margin:12px 0 18px;font-size:22px;line-height:1.45}
+.plainlist li{margin-bottom:12px}
+.signal{padding:14px 20px;background:var(--mint);font-size:23px;line-height:1.5;border-radius:10px}
+.signal span{font-size:19px;color:var(--muted)}
+.sheet.s10 .caution{font-size:19px}
+.sheet.s11 .future{grid-template-columns:1.05fr 1fr;gap:40px}
+.s11 .future p{margin:0;font-size:21px}
+.s11 .mock>img{height:160px;width:100%;object-fit:contain}
+.roadmap{list-style:decimal;padding-left:28px;margin:0;font-size:21px;line-height:1.4}
+.roadmap li{margin:0 0 25px}
+.s11 .mock{margin-top:15px}
+.s11 .priority{font-size:19px}
+.profiles{height:372px;width:100%;object-fit:contain;display:block}
+.peakrow{display:flex;justify-content:space-between;font-size:18px;margin:12px 0 14px}
+.peakrow b{display:block;font-size:23px;margin-top:6px}
+.hypotheses{margin-top:26px!important}
+.hypotheses th{font-size:13px!important}
+.hypotheses td{font-size:19px!important}
+.hypothesisnotes{margin:26px 0;font-size:21px;line-height:1.45}
+.hypothesisnotes h3{font-size:23px}
+.threshold{grid-template-columns:1.3fr 1fr!important;gap:45px!important;align-items:center;margin:12px 0 25px}
+.threshold img{height:300px;width:100%;object-fit:contain}
+.threshold p{font-size:22px;line-height:1.5}
+.threshold .numtbl tr:last-child{background:transparent;font-weight:400;color:var(--ink)}
+.splitdefense{margin:8px 0 24px}
+.splitdefense h3{font-size:25px}
+.splitdefense .plainlist{font-size:21px}
+.s12 .extra{gap:18px;font-size:16px}
+
+.s10 .customergrid{margin-bottom:15px}
+.s10 .customergrid .testpanel{padding:20px 26px}
+.s10 .customergrid .metrics{margin:15px 0 10px;padding:12px 0}
+.s10 .customergrid .testpanel strong{font-size:65px}
+.s10 .customergrid .plainlist{font-size:21px}
+.s10 .caution{padding:10px 17px}
+
+/* Триаж содержания для устной защиты. */
+.s4 .insights{margin-top:20px}
+.s5 .steps>div{padding:18px 0}
+.s6 .splitcols{margin:32px 0;line-height:1.5;font-size:22px}
+.s6 .scope{font-size:22px;margin-top:24px}
+.s6 .foldstrip{margin-top:18px}
+.s7 .protocol li{margin-top:19px}
+.s8 .testpanel .metrics{margin-top:26px}
+.s9 .peakgrid{margin-top:10px}
+.s9 .novplot{height:245px}
+.s9 .peakgrid p.caption{font-size:20px}
+.s9 .peaktext p{margin-bottom:23px}
+.s9 .peakstats{margin-top:14px;padding-top:14px}
+.s9 .peakstats small{font-size:19px}
+.s9 .peakstats b{font-size:29px}
+.s10 .signal{padding:18px 22px}
+.s10 .signalmetrics{display:flex;gap:54px;margin:18px 0}
+.s10 .signalmetrics small{display:block;color:var(--muted);font-size:18px}
+.s10 .signalmetrics b{display:block;font-size:36px;line-height:1.2}
+.s10 .action{font-size:21px;margin:16px 0 0;line-height:1.45}
+.s11 .roadmap{font-size:25px;margin-top:30px}
+.s11 .roadmap li{margin-bottom:37px}
+.sheet .hypotheses th{font-size:15px!important;letter-spacing:.01em}
