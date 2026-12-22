@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 342" font-family="Arial, sans-serif">
+<text x="53" y="315.0" font-size="19" text-anchor="end" fill="#47625e" font-weight="400">0</text>
+<path d="M65 309.0 L1103 309.0" fill="none" stroke="#d3e2dc" stroke-width="1" stroke-dasharray="" />
+<text x="53" y="245.0" font-size="19" text-anchor="end" fill="#47625e" font-weight="400">500</text>
+<path d="M65 239.0 L1103 239.0" fill="none" stroke="#d3e2dc" stroke-width="1" stroke-dasharray="" />
+<text x="53" y="175.0" font-size="19" text-anchor="end" fill="#47625e" font-weight="400">1 000</text>
+<path d="M65 169.0 L1103 169.0" fill="none" stroke="#d3e2dc" stroke-width="1" stroke-dasharray="" />
+<text x="53" y="105.0" font-size="19" text-anchor="end" fill="#47625e" font-weight="400">1 500</text>
+<path d="M65 99.0 L1103 99.0" fill="none" stroke="#d3e2dc" stroke-width="1" stroke-dasharray="" />
+<text x="53" y="35.0" font-size="19" text-anchor="end" fill="#47625e" font-weight="400">2 000</text>
+<path d="M65 29.0 L1103 29.0" fill="none" stroke="#d3e2dc" stroke-width="1" stroke-dasharray="" />
+<text x="65.0" y="335" font-size="18" text-anchor="middle" fill="#47625e" font-weight="400">00</text>
+<text x="155.26086956521738" y="335" font-size="18" text-anchor="middle" fill="#47625e" font-weight="400">02</text>
+<text x="245.52173913043478" y="335" font-size="18" text-anchor="middle" fill="#47625e" font-weight="400">04</text>
+<text x="335.7826086956522" y="335" font-size="18" text-anchor="middle" fill="#47625e" font-weight="400">06</text>
+<text x="426.04347826086956" y="335" font-size="18" text-anchor="middle" fill="#47625e" font-weight="400">08</text>
+<text x="516.304347826087" y="335" font-size="18" text-anchor="middle" fill="#47625e" font-weight="400">10</text>
+<text x="606.5652173913044" y="335" font-size="18" text-anchor="middle" fill="#47625e" font-weight="400">12</text>
+<text x="696.8260869565217" y="335" font-size="18" text-anchor="middle" fill="#47625e" font-weight="400">14</text>
+<text x="787.0869565217391" y="335" font-size="18" text-anchor="middle" fill="#47625e" font-weight="400">16</text>
+<text x="877.3478260869565" y="335" font-size="18" text-anchor="middle" fill="#47625e" font-weight="400">18</text>
+<text x="967.6086956521739" y="335" font-size="18" text-anchor="middle" fill="#47625e" font-weight="400">20</text>
+<text x="1057.8695652173913" y="335" font-size="18" text-anchor="middle" fill="#47625e" font-weight="400">22</text>
+<polyline points="65.0,238.6 110.1,254.4 155.3,273.0 200.4,285.2 245.5,293.0 290.7,288.8 335.8,260.6 380.9,199.0 426.0,96.8 471.2,193.5 516.3,225.7 561.4,219.0 606.6,208.6 651.7,211.3 696.8,209.5 742.0,199.7 787.1,181.3 832.2,128.5 877.3,42.4 922.5,116.2 967.6,139.9 1012.7,143.7 1057.9,162.1 1103.0,213.8" stroke="#007858" fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="426.04347826086956" cy="96.75999999999999" r="6" fill="#007858"/>
+<text x="426.04347826086956" y="85.75999999999999" font-size="20" text-anchor="middle" fill="#007858" font-weight="700">1 516</text>
+<circle cx="877.3478260869565" cy="42.44" r="6" fill="#007858"/>
+<text x="877.3478260869565" y="31.439999999999998" font-size="20" text-anchor="middle" fill="#007858" font-weight="700">1 904</text>
+<polyline points="65.0,210.0 110.1,231.4 155.3,249.5 200.4,267.6 245.5,283.4 290.7,293.6 335.8,289.1 380.9,272.8 426.0,248.2 471.2,234.8 516.3,229.6 561.4,218.0 606.6,202.0 651.7,190.7 696.8,178.8 742.0,175.4 787.1,165.4 832.2,164.9 877.3,162.1 922.5,173.8 967.6,179.6 1012.7,170.1 1057.9,188.2 1103.0,217.2" stroke="#cb512c" fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="426.04347826086956" cy="248.24" r="6" fill="#cb512c"/>
+<text x="426.04347826086956" y="237.24" font-size="20" text-anchor="middle" fill="#cb512c" font-weight="700">434</text>
+<circle cx="877.3478260869565" cy="162.14000000000001" r="6" fill="#cb512c"/>
+<text x="877.3478260869565" y="151.14000000000001" font-size="20" text-anchor="middle" fill="#cb512c" font-weight="700">1 049</text>
+</svg>
