@@ -91,7 +91,7 @@
 .protocol ol{padding-left:25px;list-style:decimal;margin:0;font-size:20px}
 .protocol li{margin-top:14px;padding-left:4px}
 .protocol li::marker{color:var(--lime);font-weight:650}
-.sheet.s7 .note{font-size:20px}
+.sheet.s8 .note{font-size:20px}
 .params{font-size:21px;font-weight:670;gap:18px;margin-bottom:28px}
 .params span{color:var(--muted);font-weight:500;border-left:1px solid var(--rule);padding-left:20px}
 .sheet .winner,.sheet .perm{grid-template-columns:1.46fr 1fr;gap:42px}
@@ -109,11 +109,11 @@
 .testpanel small{display:block}
 
 /* Рекомендации и развитие */
-.sheet.s10 .lead{font-size:23px}
+.sheet.s11 .lead{font-size:23px}
 .sheet .advice{margin:28px 0 22px;font-size:21px}
 .sheet .advice td{padding:14px 12px}
 .advice td:first-child{width:20%;color:var(--jade)}.advice td:nth-child(2){width:40%}
-.sheet.s11 h1,.sheet.s20 h1{font-size:44px}
+.sheet.s99 h1,.sheet.s20 h1{font-size:44px}
 .future>div{font-size:21px}.future h3{font-size:26px;color:var(--jade)}
 .future .chartlabel{font-size:18px;margin:24px 0 0}
 .future .priority{border-left:5px solid var(--orange);padding-left:15px;font-size:20px;margin-top:14px}
@@ -155,15 +155,15 @@
 .s20 .numtbl{margin:21px 0 24px;font-size:22px}
 .s20 .caption{margin-top:18px}
 
-.s6 .timeline{margin:28px 0 30px;gap:23px}
-.s6 .splitcols{margin:30px 0}
+.s7 .timeline{margin:28px 0 30px;gap:23px}
+.s7 .splitcols{margin:30px 0}
 .foldstrip,.weeks{display:flex;gap:5px;margin:13px 0 6px}
 .foldstrip i,.weeks i{flex:1;border-radius:5px;background:#acdccc;text-align:center;line-height:31px;font-size:16px;font-style:normal;height:31px}
 .foldstrip i:last-child{background:#006e54}
 .weeks i{background:#ffdbc0}.weeks i:nth-child(7){margin-right:8px}
-.s6 .splitcols .caption{font-size:17px}
-.sheet.s7 h1,.sheet.s8 h1,.sheet.s10 h1,.sheet.s18 h1,.sheet.s19 h1,.sheet.s20 h1{margin-bottom:20px}
-.s8 .params{margin-bottom:21px}
+.s7 .splitcols .caption{font-size:17px}
+.sheet.s8 h1,.sheet.s9 h1,.sheet.s11 h1,.sheet.s18 h1,.sheet.s19 h1,.sheet.s20 h1{margin-bottom:20px}
+.s9 .params{margin-bottom:21px}
 .sheet .advice{margin:17px 0 18px}
 .sheet .advice td{padding:12px}
 .sheet .github{width:530px}
@@ -178,23 +178,23 @@
 .perm .bars>div{margin:8px 0}
 .sheet .perm{margin-bottom:13px}
 .sheet.s20 .numtbl{margin:16px 0}
-.s6 .splitcols :is(.weeks,.foldstrip) i{margin:0}
-.s6 .splitcols .foldstrip i:last-child{color:white;font-weight:600}
-.s6 .splitcols .weeks i{background:#ffdbc0}
-.s6 .splitcols .weeks i:nth-child(7){margin-right:8px}
-.s6 .splitcols .weeks :is(i:nth-child(7n + 3),i:nth-child(7n + 4)){background:#ffad7d}
+.s7 .splitcols :is(.weeks,.foldstrip) i{margin:0}
+.s7 .splitcols .foldstrip i:last-child{color:white;font-weight:600}
+.s7 .splitcols .weeks i{background:#ffdbc0}
+.s7 .splitcols .weeks i:nth-child(7){margin-right:8px}
+.s7 .splitcols .weeks :is(i:nth-child(7n + 3),i:nth-child(7n + 4)){background:#ffad7d}
 /* Панель Slidev открывается у нижнего края, не перекрывая ссылки на приложение. */
 .absolute.bottom-0.left-0.opacity-0:has(> nav .slidev-icon-btn):not(:hover):not(:focus-within){clip-path:inset(calc(100% - 12px) 0 0)}
 
 /* Дополнения к защите по четырём самостоятельным ноутбукам. */
-.sheet.s8 h1,.sheet.s9 h1{font-size:43px}
-.s6 .caution{font-size:18px}
-.s6 .splitcols{margin:22px 0}
-.s6 .timeline{margin:24px 0}
-.s6 footer{bottom:24px}
-.s6 .splitcols h3{font-size:22px}
-.s6 .splitintro{font-size:23px}
-.s6 .splitcols{font-size:19px}
+.sheet.s9 h1,.sheet.s10 h1{font-size:43px}
+.s7 .caution{font-size:18px}
+.s7 .splitcols{margin:22px 0}
+.s7 .timeline{margin:24px 0}
+.s7 footer{bottom:24px}
+.s7 .splitcols h3{font-size:22px}
+.s7 .splitintro{font-size:23px}
+.s7 .splitcols{font-size:19px}
 .sheet .peakgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:42px;margin-top:4px}
 .peakgrid h3{font-size:24px;margin-bottom:14px}
 .novplot{width:100%;height:230px;object-fit:contain}
@@ -211,14 +211,14 @@
 .plainlist li{margin-bottom:12px}
 .signal{padding:14px 20px;background:var(--mint);font-size:23px;line-height:1.5;border-radius:10px}
 .signal span{font-size:19px;color:var(--muted)}
-.sheet.s10 .caution{font-size:19px}
-.sheet.s11 .future{grid-template-columns:1.05fr 1fr;gap:40px}
-.s11 .future p{margin:0;font-size:21px}
-.s11 .mock>img{height:160px;width:100%;object-fit:contain}
+.sheet.s11 .caution{font-size:19px}
+.sheet.s99 .future{grid-template-columns:1.05fr 1fr;gap:40px}
+.s99 .future p{margin:0;font-size:21px}
+.s99 .mock>img{height:160px;width:100%;object-fit:contain}
 .roadmap{list-style:decimal;padding-left:28px;margin:0;font-size:21px;line-height:1.4}
 .roadmap li{margin:0 0 25px}
-.s11 .mock{margin-top:15px}
-.s11 .priority{font-size:19px}
+.s99 .mock{margin-top:15px}
+.s99 .priority{font-size:19px}
 .profiles{height:372px;width:100%;object-fit:contain;display:block}
 .peakrow{display:flex;justify-content:space-between;font-size:18px;margin:12px 0 14px}
 .peakrow b{display:block;font-size:23px;margin-top:6px}
@@ -236,33 +236,96 @@
 .splitdefense .plainlist{font-size:21px}
 .s12 .extra{gap:18px;font-size:16px}
 
-.s10 .customergrid{margin-bottom:15px}
-.s10 .customergrid .testpanel{padding:20px 26px}
-.s10 .customergrid .metrics{margin:15px 0 10px;padding:12px 0}
-.s10 .customergrid .testpanel strong{font-size:65px}
-.s10 .customergrid .plainlist{font-size:21px}
-.s10 .caution{padding:10px 17px}
+.s11 .customergrid{margin-bottom:15px}
+.s11 .customergrid .testpanel{padding:20px 26px}
+.s11 .customergrid .metrics{margin:15px 0 10px;padding:12px 0}
+.s11 .customergrid .testpanel strong{font-size:65px}
+.s11 .customergrid .plainlist{font-size:21px}
+.s11 .caution{padding:10px 17px}
 
 /* Триаж содержания для устной защиты. */
 .s4 .insights{margin-top:20px}
-.s5 .steps>div{padding:18px 0}
-.s6 .splitcols{margin:32px 0;line-height:1.5;font-size:22px}
-.s6 .scope{font-size:22px;margin-top:24px}
-.s6 .foldstrip{margin-top:18px}
-.s7 .protocol li{margin-top:19px}
-.s8 .testpanel .metrics{margin-top:26px}
-.s9 .peakgrid{margin-top:10px}
-.s9 .novplot{height:245px}
-.s9 .peakgrid p.caption{font-size:20px}
-.s9 .peaktext p{margin-bottom:23px}
-.s9 .peakstats{margin-top:14px;padding-top:14px}
-.s9 .peakstats small{font-size:19px}
-.s9 .peakstats b{font-size:29px}
-.s10 .signal{padding:18px 22px}
-.s10 .signalmetrics{display:flex;gap:54px;margin:18px 0}
-.s10 .signalmetrics small{display:block;color:var(--muted);font-size:18px}
-.s10 .signalmetrics b{display:block;font-size:36px;line-height:1.2}
-.s10 .action{font-size:21px;margin:16px 0 0;line-height:1.45}
-.s11 .roadmap{font-size:25px;margin-top:30px}
-.s11 .roadmap li{margin-bottom:37px}
+.s6 .steps>div{padding:18px 0}
+.s7 .splitcols{margin:32px 0;line-height:1.5;font-size:22px}
+.s7 .scope{font-size:22px;margin-top:24px}
+.s7 .foldstrip{margin-top:18px}
+.s8 .protocol li{margin-top:19px}
+.s9 .testpanel .metrics{margin-top:26px}
+.s10 .peakgrid{margin-top:10px}
+.s10 .novplot{height:245px}
+.s10 .peakgrid p.caption{font-size:20px}
+.s10 .peaktext p{margin-bottom:23px}
+.s10 .peakstats{margin-top:14px;padding-top:14px}
+.s10 .peakstats small{font-size:19px}
+.s10 .peakstats b{font-size:29px}
+.s11 .signal{padding:18px 22px}
+.s11 .signalmetrics{display:flex;gap:54px;margin:18px 0}
+.s11 .signalmetrics small{display:block;color:var(--muted);font-size:18px}
+.s11 .signalmetrics b{display:block;font-size:36px;line-height:1.2}
+.s11 .action{font-size:21px;margin:16px 0 0;line-height:1.45}
+.s99 .roadmap{font-size:25px;margin-top:30px}
+.s99 .roadmap li{margin-bottom:37px}
 .sheet .hypotheses th{font-size:15px!important;letter-spacing:.01em}
+
+/* Основной маршрут защиты с метрикой, сравнением и важностью. */
+.sheet.s8 h1{font-size:44px}
+.metricchoice{grid-template-columns:1.1fr 1fr!important;gap:48px!important}
+.metricreason{padding:7px 0 25px;margin-bottom:18px;border-bottom:1px solid var(--rule)}
+.metricreason:last-child{border:0}
+.metricreason h3{font-size:28px;margin-bottom:13px}
+.metricreason p{font-size:24px;line-height:1.45;margin:0}
+.s8 .protocol{padding:25px 28px}
+.s8 .protocol li{font-size:22px;margin-top:18px;line-height:1.4}
+.sheet.s9 .winner{grid-template-columns:1.4fr 1fr}
+.s9 .winner h3{font-size:24px;margin-bottom:15px}
+.s9 .params{font-size:23px}
+.sheet .modelresults td{font-size:23px;padding:7px 12px}
+.sheet .modelresults th{font-size:16px;padding:10px 12px}
+.s9 .gain{margin-top:16px}
+.s5 h1{font-size:43px!important}
+.featurebody{max-width:1090px}
+.featurebody h3{font-size:25px;margin-bottom:23px}
+.featurebody .bars{margin:0}
+.featurebody .bars>div{grid-template-columns:290px 1fr 100px;gap:18px;font-size:23px;margin:7px 0}
+.featurebody .bars i{height:23px}
+.featurebody .bars>div:nth-child(-n+2) i{background:var(--jade)}
+.s5 .note{font-size:20px;margin-top:16px}
+.businessflow{display:grid;grid-template-columns:.83fr 1.28fr 1fr;gap:25px;margin:5px 0 23px}
+.businessflow h3{font-size:25px;line-height:1.2;margin-bottom:18px}
+.businessresult{padding:24px;background:var(--ink);border-radius:22px;color:white}
+.sheet .businessresult h3{color:white}
+.sheet .businessresult strong{font-size:65px;line-height:1;color:var(--lime)}
+.businessresult p{font-size:21px;margin:10px 0 22px}
+.businessmetrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #4b6860;border-bottom:1px solid #4b6860;padding:14px 0;margin-bottom:17px}
+.businessmetrics span{display:block;font-size:17px;margin-bottom:9px;color:#d3ebe1}
+.businessmetrics b{display:block;color:white;font-size:25px}
+.businessresult small{font-size:17px;color:#d3ebe1}
+.businessinput{padding:23px 0}
+.businessinput p{font-size:23px;line-height:1.4;margin:0 0 18px}
+.weatherinputs{display:flex;flex-wrap:wrap;gap:9px}
+.weatherinputs span{border-radius:7px;background:var(--mint);padding:8px 11px;font-size:19px}
+.businessinput .outputline{margin-top:23px;font-size:22px}
+.businesssignal{padding:24px 22px;background:#edf4ec;border-radius:22px}
+.businesssignal p{font-size:22px;line-height:1.35;margin:0 0 20px}
+.prvalues{display:flex;gap:20px;margin-bottom:20px}
+.prvalues small{display:block;color:var(--muted);font-size:17px}
+.prvalues b{display:block;font-size:29px;color:var(--jade)}
+.businesssignal .counts{font-size:21px;line-height:1.5}
+.businesssignal>small{font-size:18px;color:var(--muted);line-height:1.4}
+.s11 .recommendation{font-size:20px}
+
+/* Выводы EDA и связь гипотез с решениями. */
+.edainsights{grid-template-columns:1.04fr 1fr!important;gap:46px!important;align-items:start;margin-top:9px}
+.edainsights h3{font-size:25px}
+.edainsights .legend{margin:20px 0 12px}
+.edainsights img{width:100%;margin:14px 0 8px}
+.edadecision{font-size:24px;font-weight:650;color:var(--jade);margin-top:22px}
+.edafindings>div{padding:0 0 18px;margin-bottom:18px;border-bottom:1px solid var(--rule)}
+.edafindings>div:last-child{border:0;margin-bottom:0}
+.edafindings h3{margin-bottom:10px}
+.edafindings p{font-size:21px;margin:0 0 8px}
+.edafindings span{display:block;font-size:21px;line-height:1.4;font-weight:600;color:var(--jade)}
+.s10 .hypothesismap{padding:0 0 12px;margin:0 0 12px;border-bottom:1px solid var(--rule)}
+.s10 .hypothesismap p{font-size:21px;line-height:1.35;margin:0 0 8px}
+.s10 .hypothesismap b{font-size:21px;line-height:1.35;color:var(--jade)}
+.s10 .peaksettings{font-size:20px!important;line-height:1.4!important;margin:0!important}
