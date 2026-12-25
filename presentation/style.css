@@ -113,7 +113,7 @@
 .sheet .advice{margin:28px 0 22px;font-size:21px}
 .sheet .advice td{padding:14px 12px}
 .advice td:first-child{width:20%;color:var(--jade)}.advice td:nth-child(2){width:40%}
-.sheet.s99 h1,.sheet.s20 h1{font-size:44px}
+.sheet.s99 h1,.sheet.s19 h1{font-size:44px}
 .future>div{font-size:21px}.future h3{font-size:26px;color:var(--jade)}
 .future .chartlabel{font-size:18px;margin:24px 0 0}
 .future .priority{border-left:5px solid var(--orange);padding-left:15px;font-size:20px;margin-top:14px}
@@ -152,8 +152,8 @@
 .perm .bars>div{margin:10px 0}
 .filter{align-self:start;padding:24px;background:#edf4ec;border-radius:20px;font-size:20px}
 .filter .dt{margin:18px 0}
-.s20 .numtbl{margin:21px 0 24px;font-size:22px}
-.s20 .caption{margin-top:18px}
+.s19 .numtbl{margin:21px 0 24px;font-size:22px}
+.s19 .caption{margin-top:18px}
 
 .s7 .timeline{margin:28px 0 30px;gap:23px}
 .s7 .splitcols{margin:30px 0}
@@ -162,7 +162,7 @@
 .foldstrip i:last-child{background:#006e54}
 .weeks i{background:#ffdbc0}.weeks i:nth-child(7){margin-right:8px}
 .s7 .splitcols .caption{font-size:17px}
-.sheet.s8 h1,.sheet.s9 h1,.sheet.s11 h1,.sheet.s18 h1,.sheet.s19 h1,.sheet.s20 h1{margin-bottom:20px}
+.sheet.s8 h1,.sheet.s9 h1,.sheet.s11 h1,.sheet.s18 h1,.sheet.s19 h1{margin-bottom:20px}
 .s9 .params{margin-bottom:21px}
 .sheet .advice{margin:17px 0 18px}
 .sheet .advice td{padding:12px}
@@ -177,7 +177,7 @@
 .sheet.s18 .dt td,.sheet.s18 .dt th{padding:5.5px 9px}
 .perm .bars>div{margin:8px 0}
 .sheet .perm{margin-bottom:13px}
-.sheet.s20 .numtbl{margin:16px 0}
+.sheet.s19 .numtbl{margin:16px 0}
 .s7 .splitcols :is(.weeks,.foldstrip) i{margin:0}
 .s7 .splitcols .foldstrip i:last-child{color:white;font-weight:600}
 .s7 .splitcols .weeks i{background:#ffdbc0}
@@ -282,14 +282,41 @@
 .sheet .modelresults td{font-size:23px;padding:7px 12px}
 .sheet .modelresults th{font-size:16px;padding:10px 12px}
 .s9 .gain{margin-top:16px}
-.s5 h1{font-size:43px!important}
-.featurebody{max-width:1090px}
-.featurebody h3{font-size:25px;margin-bottom:23px}
+/* Влияние признаков и проверка состава погоды. */
+.s5 h1{font-size:43px!important;margin-bottom:26px}
+.featureanalysis{display:grid;grid-template-columns:1.42fr 1fr;gap:38px;align-items:start}
+.featurebody h3{font-size:23px;line-height:1.25;margin-bottom:20px}
 .featurebody .bars{margin:0}
-.featurebody .bars>div{grid-template-columns:290px 1fr 100px;gap:18px;font-size:23px;margin:7px 0}
-.featurebody .bars i{height:23px}
+.featurebody .bars>div{grid-template-columns:207px 1fr 77px;gap:12px;font-size:20px;margin:12px 0}
+.featurebody .bars i{height:20px}
 .featurebody .bars>div:nth-child(-n+2) i{background:var(--jade)}
-.s5 .note{font-size:20px;margin-top:16px}
+.featurechecks{display:grid;gap:19px}
+.featurechecks>div{border-radius:22px;padding:23px 25px;background:#edf4ec}
+.featurechecks h3{font-size:25px;line-height:1.2;margin-bottom:13px}
+.featurechecks p{font-size:20px;line-height:1.4;margin:10px 0 0}
+.featurechecks .caption{font-size:18px}
+.weathergain{font:800 35px/1.2 manrope,sans-serif;letter-spacing:-.035em;margin-top:13px}
+.weathergain span{font-size:28px;padding:0 6px;color:var(--muted)}
+.weathergain b{color:var(--jade)}
+.compositioncheck p+p{margin-top:15px}
+/* Состав исходных признаков и отбор после выбора модели. */
+.s6 h1{margin-bottom:16px}
+.featureintro{font-size:28px;margin-bottom:23px;color:var(--muted)}
+.featureintro b{color:var(--jade)}
+.featurepreparation{display:grid;grid-template-columns:1.45fr 1fr;gap:38px;align-items:start}
+.sheet .featuretable{font-size:21px;line-height:1.35}
+.featuretable th{font-size:14px!important;padding:10px 11px!important}
+.featuretable td{padding:11px 11px!important}
+.featuretable td:first-child{width:35%}
+.featuretable td:last-child,.featuretable th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.featuretable tfoot{background:var(--mint);color:var(--jade);font-weight:750}
+.selectioncheck{padding:20px 25px;background:#edf4ec;border-radius:22px}
+.selectioncheck h3{font-size:25px;line-height:1.2;margin-bottom:13px}
+.selectioncheck p{font-size:20px;line-height:1.4;margin:0 0 12px}
+.selectioncheck .dt{font-size:22px}
+.selectioncheck .dt th{font-size:13px;letter-spacing:.015em;white-space:nowrap;padding:8px 8px}
+.selectioncheck .dt td{padding:10px 9px}
+.selectionverdict{font-size:20px;line-height:1.4;font-weight:650;color:var(--jade);margin-top:15px}
 .businessflow{display:grid;grid-template-columns:.83fr 1.28fr 1fr;gap:25px;margin:5px 0 23px}
 .businessflow h3{font-size:25px;line-height:1.2;margin-bottom:18px}
 .businessresult{padding:24px;background:var(--ink);border-radius:22px;color:white}
@@ -329,3 +356,144 @@
 .s10 .hypothesismap p{font-size:21px;line-height:1.35;margin:0 0 8px}
 .s10 .hypothesismap b{font-size:21px;line-height:1.35;color:var(--jade)}
 .s10 .peaksettings{font-size:20px!important;line-height:1.4!important;margin:0!important}
+
+/* Уточнённый маршрут: признаки, разбиение, методика и итоговые ограничения. */
+.featurematrix{padding:26px;background:#edf4ec;border-radius:22px}
+.featurematrix h3{font-size:25px;line-height:1.2;margin-bottom:16px}
+.featurematrix p{font-size:19px;line-height:1.4;color:var(--muted);margin:0 0 23px}
+.sheet .experimentmatrix{font-size:25px}
+.experimentmatrix th{font-size:13px!important;letter-spacing:.015em!important;padding:12px 6px!important}
+.experimentmatrix td{padding:19px 7px!important}
+.experimentmatrix td:not(:first-child),.experimentmatrix th:not(:first-child){text-align:right}
+.experimentmatrix .matrixbest{background:var(--jade);color:white;font-weight:750}
+.matrixcontext{font-size:21px;line-height:1.4;margin-top:26px}
+.s7 .timeline{margin:24px 0 18px}
+.splitvolume{display:flex;justify-content:space-between;font-size:19px;color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.splitvolume b{color:var(--ink)}
+.splitreasons{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin:18px 0}
+.splitreasons h3{font-size:23px;margin:0 0 7px}
+.splitreasons p{font-size:20px;line-height:1.35;margin:0}
+.splittradeoff{border-left:5px solid #dd7845;background:#faecdd;padding:13px 18px;font-size:19px;line-height:1.4}
+.methodgrid{display:grid;grid-template-columns:1.04fr 1fr;gap:44px}
+.methodgrid h3{font-size:30px;margin-bottom:20px}
+.methodology p{font-size:23px;line-height:1.42;margin:0 0 20px}
+.methodology .methodlead{font-weight:700;font-size:25px;margin-bottom:17px}
+.cvparts{display:flex;gap:7px;margin:24px 0 9px}
+.cvparts i{flex:1;text-align:center;background:#acdccc;padding:9px;border-radius:7px;font-style:normal;font-weight:650}
+.cvparts i:last-child{background:#ffb183}
+.cvlegend{display:flex;justify-content:space-between;color:var(--muted);font-size:18px;margin-bottom:17px}
+.methodology .methodrotation{font-size:20px;line-height:1.4;margin-bottom:21px}
+.methodsame{font-size:21px;line-height:1.4;font-weight:650;color:var(--jade);border-top:1px solid var(--rule);padding-top:17px}
+.metricpanel{padding:25px 28px;background:var(--ink);color:white;border-radius:24px}
+.sheet .metricpanel h3{color:white;margin-bottom:15px}
+.metricgoal{font-size:25px;font-weight:700;line-height:1.3;color:var(--lime)}
+.metricpanel p{font-size:21px;line-height:1.42;margin:17px 0 20px}
+.metricflow{text-align:center;font-size:21px;line-height:1.3}
+.metricflow>span{display:block;color:var(--lime);font-size:21px;margin:7px 0}
+.metricfinal{font-weight:750;color:var(--lime)}
+.metricequal{border-top:1px solid #4b6860;margin-top:20px;padding-top:15px;font-size:19px;line-height:1.4}
+.s10 h1{font-size:44px;margin-bottom:22px}
+.s10 .peakgrid{margin-top:0;gap:34px}
+.s10 .novplot{height:213px}
+.s10 .peakgrid h3{font-size:24px;margin-bottom:12px}
+.s10 .peakgrid p.caption{font-size:19px;line-height:1.35;margin:9px 0 0}
+.s10 .hypothesismap{padding-bottom:10px;margin-bottom:10px}
+.s10 .hypothesismap p{font-size:19px;margin-bottom:6px}
+.s10 .hypothesismap b{font-size:20px}
+.s10 .peaksettings{font-size:18px!important;line-height:1.4!important}
+.s10 .peakstats{margin-top:13px;padding-top:11px}
+.s10 .peakstats small{font-size:18px}
+.s10 .peakstats b{font-size:27px}
+.optimizationcost{font-size:18.5px;line-height:1.4;background:#faecdd;border-left:5px solid #dd7845;padding:11px 16px;margin-top:15px}
+.s11 h1{font-size:44px}
+.s11 .businessflow{grid-template-columns:.83fr 1.15fr 1.18fr;gap:24px;align-items:start}
+.s11 .businessflow h3{font-size:24px;margin-bottom:15px}
+.s11 .businessresult{padding:23px 23px 21px}
+.rmseunit{font-size:17px;color:#d3ebe1}
+.loadmetric{margin-top:17px}
+.loadmetric>span{display:block;font-size:20px;margin-bottom:4px}
+.sheet .loadmetric strong{display:block;font-size:47px;line-height:1.08;margin-bottom:5px}
+.loadmetric small{font-size:16px!important;line-height:1.35}
+.allhours{font-size:17px;border-top:1px solid #4b6860;margin:18px 0 13px;padding-top:13px}
+.allhours b{color:var(--lime)}
+.s11 .businessresult>small{font-size:16px;line-height:1.4}
+.s11 .businessinput{padding-top:22px}
+.s11 .businessinput p{font-size:22px}
+.s11 .weatherinputs{gap:8px}
+.s11 .weatherinputs span{font-size:18px;padding:8px 9px}
+.s11 .businesssignal{padding:23px 20px}
+.signaltradeoff{width:100%;display:block;margin:16px 0}
+.signaldirection{font-size:19px;line-height:1.45;margin:13px 0}
+.signaldefinition{font-size:16px;line-height:1.4;color:var(--muted);margin:14px 0}
+.signalexample{font-size:17px;line-height:1.45;border-top:1px solid var(--rule);padding-top:13px}
+
+/* Запас до нижней навигации при экспорте. */
+.methodgrid h3{font-size:28px;margin-bottom:16px}
+.methodology p{font-size:22px;line-height:1.37;margin-bottom:16px}
+.methodology .methodlead{font-size:24px;margin-bottom:13px}
+.cvparts{margin:18px 0 8px}
+.cvparts i{padding:7px}
+.cvlegend{margin-bottom:13px}
+.methodology .methodrotation{margin-bottom:15px}
+.methodsame{padding-top:12px;font-size:20px}
+.metricpanel{padding:23px 26px}
+.sheet .metricpanel h3{margin-bottom:12px}
+.metricgoal{font-size:24px;line-height:1.25}
+.metricpanel p{font-size:20px;line-height:1.38;margin:14px 0 15px}
+.metricflow{font-size:20px;line-height:1.25}
+.metricflow>span{margin:4px 0}
+.metricequal{margin-top:15px;padding-top:12px;font-size:18px}
+.s10 .novplot{height:205px}
+.s10 .peakstats{margin-top:10px;padding-top:9px}
+.optimizationcost{padding:9px 16px;margin-top:11px;line-height:1.35}
+.s11 .businessresult{padding:20px 23px 18px}
+.s11 .businessflow h3{margin-bottom:12px}
+.loadmetric{margin-top:12px}
+.sheet .loadmetric strong{font-size:43px}
+.allhours{margin:13px 0 10px;padding-top:10px}
+.s11 .businesssignal{padding:20px}
+.signaltradeoff{margin:12px 0}
+.signaldirection{margin:10px 0}
+.signaldefinition{margin:11px 0}
+.signalexample{padding-top:10px}
+
+/* Список доработок после предзащиты. */
+.sheet.s22 h1{font-size:44px;margin-bottom:24px}
+.sheet .corrections{font-size:20px;line-height:1.35}
+.corrections th{font-size:14px!important;padding:11px 12px!important}
+.corrections td{padding:9px!important;vertical-align:top}
+.corrections td:first-child{width:24%;color:var(--jade)}
+.correctionsremaining{font-size:19px;line-height:1.4;background:#faecdd;border-left:5px solid #dd7845;padding:12px 18px;margin-top:20px}
+.s12 .github{margin:32px 0}
+.s12 .extra{position:absolute;left:65px;bottom:30px;max-width:620px;flex-wrap:wrap;gap:9px 18px}
+.s12 .extra .changeslink{flex-basis:100%}
+
+/* MAE — основная метрика на слайде для заказчика; RMSE справочно. */
+.s11 .businessresult{padding:18px 23px 16px}
+.s11 .loadmetric{margin-top:10px}
+.s11 .loadmetric small{display:block;font-size:15px!important;line-height:1.25}
+.s11 .rmsehint{color:#b8d5cc;font-weight:400}
+.s11 .peakdefinition{margin-top:3px}
+.s11 .allhours{margin:10px 0 0;padding-top:8px}
+.s11 .allhours .rmsehint{display:block;font-size:14px;line-height:1.3;margin-top:6px;white-space:nowrap}
+
+/* Реализации моделей и проверенные полиномы на слайде экспериментов. */
+.sheet.s17 h1{margin-top:10px;margin-bottom:10px}
+.s17 .experimentdetails{display:grid;grid-template-columns:minmax(0,3.15fr) minmax(0,1fr);gap:23px;align-items:start}
+.sheet.s17 .implementations{table-layout:fixed;line-height:1.2}
+.s17 .implementations .modelcol{width:20%}
+.s17 .implementations .classcol{width:33%}
+.sheet.s17 .implementations :is(td,th){padding:3px 7px;vertical-align:middle}
+.sheet.s17 .implementations td{font-size:15px}
+.sheet.s17 .implementations th{font-size:12px;letter-spacing:.015em;line-height:1.3}
+.s17 .implementations code{font-family:inter,sans-serif;font-size:14px;background:none;padding:0;white-space:normal;overflow-wrap:anywhere;letter-spacing:-.025em}
+.s17 .searchmethod{font-size:13px;color:var(--muted);margin-top:7px}
+.s17 .polynomialcheck{background:var(--mint);border-radius:16px;padding:14px 16px}
+.sheet.s17 .polynomialcheck h3{font-size:20px;margin:0 0 8px}
+.s17 .polynomialcheck p{font-size:15px;line-height:1.25;margin:0 0 8px}
+.s17 .polynomialcheck>div{display:flex;align-items:center;gap:9px;justify-content:space-between;font-size:15px;line-height:1.2;padding:6px 0;border-top:1px solid #bedbce}
+.s17 .polynomialcheck b{font-size:18px;color:var(--jade);white-space:nowrap}
+.s17 .polynomialcheck small{display:block;font-size:12px;line-height:1.3;color:var(--muted);margin-top:8px}
+.sheet.s17>.experimentdetails+h3{margin:15px 0 9px}
+.sheet.s17>.numtbl :is(td,th){padding:5px 13px}
+.sheet.s17>.numtbl td{font-size:18px}
